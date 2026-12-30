@@ -24,6 +24,13 @@
 	--font-mono: 'Azeret Mono', ui-monospace, monospace;
 }
 
+html[data-font='dyslexic'] {
+	--font-display: 'OpenDyslexic', 'Instrument Sans', ui-sans-serif, sans-serif;
+	--font-sans: 'OpenDyslexic', 'Instrument Sans', ui-sans-serif, sans-serif;
+	--font-cta: 'OpenDyslexic', 'Azeret Mono', monospace;
+	--font-mono: 'OpenDyslexic', 'Azeret Mono', monospace;
+}
+
 @layer base {
 	html {
 		background: var(--color-bg);
@@ -39,6 +46,20 @@
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 	}
+
+	html[data-font='dyslexic'] body {
+		letter-spacing: 0.012em;
+		word-spacing: 0.03em;
+	}
+
+	html[data-font='dyslexic'] h1,
+	html[data-font='dyslexic'] h2,
+	html[data-font='dyslexic'] h3 {
+		font-weight: 700;
+		letter-spacing: 0.005em;
+		line-height: 1.16;
+	}
+
 
 	::selection {
 		background: var(--color-lilac);
@@ -141,6 +162,7 @@
 	.brand {
 		display: inline-flex;
 		align-items: center;
+		flex: none;
 		gap: 9px;
 		font-family: var(--font-display);
 		font-size: 1.08rem;
@@ -148,6 +170,10 @@
 		letter-spacing: -0.01em;
 		text-decoration: none;
 		transition: opacity 0.2s;
+	}
+
+	.brand span {
+		white-space: nowrap;
 	}
 
 	.brand:hover {
@@ -638,6 +664,73 @@
 		overflow-wrap: anywhere;
 	}
 
+	/* Dyslexic friendly font toggle */
+
+	.font-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--color-ink-soft);
+		font-family: var(--font-cta);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.005em;
+		cursor: pointer;
+		transition: color 0.2s;
+	}
+
+	.font-toggle:hover {
+		color: var(--color-lilac);
+	}
+
+	.toggle-track {
+		position: relative;
+		flex: none;
+		width: 28px;
+		height: 16px;
+		border: 1px solid var(--color-line-strong);
+		border-radius: 999px;
+		background: var(--color-surface);
+		transition:
+			background-color 0.2s,
+			border-color 0.2s;
+	}
+
+	.toggle-thumb {
+		position: absolute;
+		top: 2px;
+		left: 2px;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--color-ink-muted);
+		transition:
+			transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+			background-color 0.2s;
+	}
+
+	.font-toggle[aria-checked='true'] {
+		color: var(--color-ink);
+	}
+
+	.font-toggle[aria-checked='true'] .toggle-track {
+		border-color: rgb(191 174 210 / 0.6);
+		background: rgb(191 174 210 / 0.2);
+	}
+
+	.font-toggle[aria-checked='true'] .toggle-thumb {
+		transform: translateX(12px);
+		background: var(--color-lilac);
+	}
+
+	.toggle-text-short {
+		display: none;
+	}
+
 	/* Footer */
 
 	.site-footer {
@@ -695,6 +788,10 @@
 	}
 
 	@media (max-width: 900px) {
+		.site-nav {
+			gap: 16px;
+		}
+
 		.intro-grid,
 		.case-grid {
 			grid-template-columns: minmax(0, 1fr);
@@ -732,8 +829,43 @@
 	}
 
 	@media (max-width: 680px) {
+		.header-inner {
+			gap: 12px;
+		}
+
+		.site-nav {
+			gap: 10px;
+		}
+
+		html[data-font='dyslexic'] .brand {
+			gap: 7px;
+			font-size: 0.86rem;
+		}
+
+		html[data-font='dyslexic'] .brand-mark {
+			width: 16px;
+			height: 20px;
+		}
+
+		html[data-font='dyslexic'] .font-toggle {
+			gap: 6px;
+		}
+
 		.site-nav .nav-section {
 			display: none;
+		}
+
+		.brand {
+			gap: 8px;
+			font-size: 1.02rem;
+		}
+
+		.toggle-text-full {
+			display: none;
+		}
+
+		.toggle-text-short {
+			display: inline;
 		}
 
 		.case-aside {
@@ -753,6 +885,24 @@
 		}
 	}
 
+	@media (max-width: 380px) {
+		.toggle-text-short {
+			display: none;
+		}
+	}
+
+	@media (max-width: 340px) {
+		.brand {
+			flex: 0 1 auto;
+			min-width: 0;
+		}
+
+		.brand span {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		html {
 			scroll-behavior: auto;
@@ -765,4 +915,17 @@
 			animation: none !important;
 		}
 	}
+}
+
+
+/* OpenDyslexic mode overrides component typography rules outside Tailwind layers. */
+html[data-font='dyslexic'] .case-lead,
+html[data-font='dyslexic'] .feature-list p,
+html[data-font='dyslexic'] .intro-copy {
+	line-height: 1.75;
+}
+
+html[data-font='dyslexic'] .case-facts div {
+	grid-template-columns: max-content minmax(0, 1fr);
+	column-gap: 12px;
 }

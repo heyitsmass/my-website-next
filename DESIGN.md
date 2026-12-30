@@ -50,6 +50,11 @@ Icons are decorative (`aria-hidden`) beside text labels and never replace labels
 - **Subheadings / paragraphs:** Instrument Sans (intro copy, case leads, feature titles and details, facts, captions, nav links).
 - **CTA / code:** Azeret Mono (Contact link, project text links, Copy button, footer links, install command, command list, ledger artifact).
 
+## Dyslexic Friendly Mode
+- **Toggle:** header switch labelled "Dyslexic friendly" on desktop (compact switch on small screens), `role="switch"`, `aria-checked`, `aria-label="Dyslexic friendly fonts"` and a polite live status message. Preference is stored in `localStorage` under `font-preference` and applied before paint by a small inline head script to avoid a font flash.
+- **Font swap:** activating sets `html[data-font='dyslexic']`, overriding the display, sans, CTA and mono font tokens to self-hosted **OpenDyslexic** (regular 400 and bold 700, `public/fonts/opendyslexic-*.woff2`; OFL license at `public/fonts/opendyslexic-OFL.txt`). Headings become weight 700 with looser line-height, body copy gains slight letter/word spacing, and facts labels use max-content columns so nothing overlaps.
+- **Layout:** checked at 320, 360, 390, 768, 1024 and 1440px in both modes with zero horizontal overflow.
+
 ## Motion
 - Quiet 0.2s transitions: link/icon color and arrow nudge (1px diagonal), copy button border/color, brand opacity, skip link. No image zoom, glow animations, scroll effects, or entrance animations. `prefers-reduced-motion` disables smooth scroll and transitions.
 

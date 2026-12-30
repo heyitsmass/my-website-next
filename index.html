@@ -52,6 +52,13 @@
 
 		<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<script>
+			try {
+				if (localStorage.getItem('font-preference') === 'dyslexic') {
+					document.documentElement.dataset.font = 'dyslexic';
+				}
+			} catch (error) {}
+		</script>
 		<link rel="stylesheet" href="/fonts/fonts.css" />
 		<script type="module" prerender src="/src/index.tsx"></script>
 	</head>
