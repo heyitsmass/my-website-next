@@ -1,38 +1,44 @@
 import { hydrate, prerender as ssr } from 'preact-iso';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { ArrowRight } from './components/Icons';
 import { KeystoneSection } from './components/KeystoneSection';
 import { OpenMixerSection } from './components/OpenMixerSection';
-import { SheetIndex } from './components/SheetIndex';
-import { TitleBlock } from './components/TitleBlock';
-import { sections } from './data/content';
-import { useActiveSection } from './hooks/useActiveSection';
 import './styles.css';
 
-const sectionIds = sections.map((section) => section.id);
-
 export function App() {
-	const active = useActiveSection(sectionIds);
-
 	return (
 		<>
 			<a class="skip-link" href="#main">
 				Skip to content
 			</a>
-			<TitleBlock active={active} />
-			<div class="sheet">
-				<main id="main" tabIndex={-1}>
-					<p class="sr-only">
-						Brandon Cannon — Product Engineer, Las Vegas, NV.
-					</p>
-					<div class="sheet-inner">
-						<OpenMixerSection />
-						<KeystoneSection />
+			<Header />
+			<main id="main" tabIndex={-1}>
+				<section class="hero" aria-labelledby="hero-title">
+					<div class="container hero-inner">
+						<h1 id="hero-title">Brandon Cannon</h1>
+						<p class="hero-lead">
+							Product engineer in Las Vegas. I design and build complete products,
+							from real-time audio engines to developer tools.
+						</p>
+						<div class="hero-actions">
+							<a class="hero-link" href="#openmixer">
+								OpenMixer
+								<ArrowRight />
+							</a>
+							<a class="hero-link" href="#keystone">
+								Keystone
+								<ArrowRight />
+							</a>
+						</div>
 					</div>
-				</main>
-				<footer>
-					<p>© 2026 Brandon Cannon · Built with Vite, Preact, Tailwind v4</p>
-				</footer>
-			</div>
-			<SheetIndex active={active} />
+				</section>
+				<div class="container page">
+					<OpenMixerSection />
+					<KeystoneSection />
+				</div>
+			</main>
+			<Footer />
 		</>
 	);
 }

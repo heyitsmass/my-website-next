@@ -1,86 +1,61 @@
-import { useState } from 'preact/hooks';
 import { callouts } from '../data/content';
-import { Cutaway } from './Cutaway';
+import { ArrowUpRight } from './Icons';
 
 export function OpenMixerSection() {
-	const [active, setActive] = useState(callouts[0].id);
-
 	return (
-		<section id="openmixer" class="section hero" aria-labelledby="openmixer-title">
-			<header class="hero-head">
-				<div class="hero-title">
-					<h1 id="openmixer-title">OpenMixer</h1>
-					<div class="dimension">
-						<span>Linux first · Win · macOS</span>
-					</div>
+		<section id="openmixer" class="project" aria-labelledby="openmixer-title">
+			<div class="project-head">
+				<h2 id="openmixer-title">OpenMixer</h2>
+				<div class="project-actions">
+					<a class="button-ghost" href="https://openmixer.dev">
+						openmixer.dev
+						<ArrowUpRight />
+					</a>
+					<a
+						class="text-link"
+						href="https://github.com/massive-development/openmixer"
+					>
+						View source
+						<ArrowUpRight />
+					</a>
 				</div>
-				<p class="dwg-ref">DWG 01</p>
-			</header>
+			</div>
 
-			<div class="hero-grid">
-				<div class="hero-intro">
+			<figure class="project-media">
+				<div class="media-frame">
+					<img
+						src="/images/plates/openmixer.png"
+						alt="Concept render of a dark four-deck DJ controller with subtle amber accent lighting."
+						width="1248"
+						height="832"
+						decoding="async"
+						fetchpriority="high"
+					/>
+				</div>
+				<figcaption>Concept render — not a product screenshot.</figcaption>
+			</figure>
+
+			<div class="project-body">
+				<div class="project-copy">
 					<p class="lead">
 						An open-source DJ app for Linux, Windows, and macOS: four decks, live
 						stem separation, an automix planner, and a real-time Rust audio engine.
 						Linux is primary; Windows and macOS packages are not yet hand-verified.
 					</p>
-					<p class="status-line">
-						Pre-release alpha · AGPLv3 · Hardware verification pending
-					</p>
-					<p class="actions">
-						<a class="btn btn-primary" href="https://openmixer.dev">
-							OpenMixer.dev
-						</a>{' '}
-						<a class="btn" href="https://github.com/massive-development/openmixer">
-							View source
-						</a>
+					<p class="project-meta">
+						Pre-release alpha <span aria-hidden="true">·</span> AGPLv3{' '}
+						<span aria-hidden="true">·</span> Hardware verification pending
 					</p>
 				</div>
-
-				<figure class="hero-figure">
-					<div class="plate-stage">
-						<img
-							class="figure-plate"
-							src="/images/plates/openmixer.png"
-							alt=""
-							width="1248"
-							height="832"
-							aria-hidden="true"
-							decoding="async"
-							fetchpriority="low"
-						/>
-						<Cutaway active={active} onSelect={setActive} />
-					</div>
-				</figure>
-
-				<div class="hero-callouts">
-					<ul class="callouts">
+				<div class="project-detail">
+					<ul class="feature-list">
 						{callouts.map((callout) => (
 							<li key={callout.id}>
-								<button
-									type="button"
-									aria-pressed={callout.id === active}
-									aria-controls="callout-detail"
-									onClick={() => setActive(callout.id)}
-									onFocus={() => setActive(callout.id)}
-								>
-									<span class="callout-num">{callout.id}</span>{' '}
-									<span>{callout.title}</span>
-								</button>
+								<h3>{callout.title}</h3>
+								<p>{callout.detail}</p>
 							</li>
 						))}
 					</ul>
-					{/* All four stay in the DOM so the markdown build carries every fact. */}
-					<div id="callout-detail" class="callout-detail" aria-live="polite">
-						{callouts.map((callout) => (
-							<div key={callout.id} hidden={callout.id !== active}>
-								<h2>
-									{callout.id} {callout.title}
-								</h2>
-								<p>{callout.detail}</p>
-							</div>
-						))}
-					</div>
 				</div>
 			</div>
 		</section>
