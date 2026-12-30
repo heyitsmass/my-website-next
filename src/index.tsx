@@ -10,22 +10,6 @@ import './styles.css';
 
 export function App() {
 	useReveal();
-	const maintenanceMode = import.meta.env.VITE_MAINTENANCE_MODE !== 'false';
-
-	if (maintenanceMode) {
-		return (
-			<main
-				id="main"
-				class="min-h-screen bg-cream text-ink flex items-center justify-center p-4"
-			>
-				<div class="text-center max-w-md">
-					<h1 class="text-2xl font-bold mb-4">Maintenance</h1>
-					<p class="text-ink/80">This site is currently under maintenance. Check back soon.</p>
-				</div>
-			</main>
-		);
-	}
-
 	return (
 		<div class="min-h-screen bg-cream text-ink">
 			<Nav />
