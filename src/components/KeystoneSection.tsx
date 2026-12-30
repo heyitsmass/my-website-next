@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { keystoneFeatures, ledgerRows } from '../data/content';
-import { ArrowUpRight } from './Icons';
+import { keystoneFeatures } from '../data/content';
 
 const INSTALL = '/plugin marketplace add heyitsmass/keystone';
+const GATE_REASON =
+	'Keystone ledger gate: .keystone/ledger.md still has 2 open rows: #2 Storage migration (open); #3 Docs updated (open). The user asked for the whole request; keep building. If the remaining work is large, split it into briefs and hand them to subagents, then review and update the ledger. A row may only be closed as done (with evidence), blocked (with \'needs:\' something only the user can supply, everything around it built), or out-of-scope (where the user said so).';
 
 async function copyText(text: string): Promise<boolean> {
 	try {
@@ -56,45 +57,83 @@ function InstallCommand() {
 
 export function KeystoneSection() {
 	return (
-		<section id="keystone" class="project" aria-labelledby="keystone-title">
-			<div class="project-head">
-				<h2 id="keystone-title">Keystone</h2>
-				<div class="project-actions">
-					<a class="button-ghost" href="https://github.com/heyitsmass/keystone">
-						Keystone on GitHub
-						<ArrowUpRight />
-					</a>
-				</div>
-			</div>
+		<section id="keystone" class="case" aria-labelledby="keystone-title">
+			<div class="container case-grid">
+				<aside class="case-aside">
+					<h2 id="keystone-title">Keystone</h2>
+					<dl class="case-facts">
+						<div>
+							<dt>License</dt>
+							<dd>MIT</dd>
+						</div>
+						<div>
+							<dt>Runs in</dt>
+							<dd>Claude Code and OpenCode</dd>
+						</div>
+						<div>
+							<dt>Scope</dt>
+							<dd>31 skills, 16 commands, three hooks</dd>
+						</div>
+					</dl>
+					<div class="case-links">
+						<a class="text-link" href="https://github.com/heyitsmass/keystone">
+							Keystone on GitHub
+						</a>
+					</div>
+				</aside>
 
-			<figure class="project-media">
-				<div class="media-frame">
-					<img
-						src="/images/plates/keystone.png"
-						alt="Concept render of four translucent smoked-glass modules linked by a glowing orange loop, ending at a small gate prism."
-						width="1248"
-						height="832"
-						loading="lazy"
-						decoding="async"
-					/>
-				</div>
-				<figcaption>Concept render — illustrative, not a real session.</figcaption>
-			</figure>
+				<div class="case-main">
+					<figure class="work-plate">
+						<div class="artifact" role="group" aria-label="Keystone ledger gate output">
+							<div class="artifact-bar">
+								<span class="artifact-name">.keystone/ledger.md</span>
+								<span>actual gate output · sample ledger</span>
+							</div>
+							<div class="artifact-body">
+								<p class="artifact-cmd">
+									<span class="prompt">$</span> python3
+									plugins/keystone/scripts/ledger_gate.py --check .
+								</p>
+								<ul class="ledger-mini">
+									<li>
+										<span>
+											<span class="ledger-id">#1</span> Parser written
+										</span>
+										<span class="ledger-status">done</span>
+									</li>
+									<li>
+										<span>
+											<span class="ledger-id">#2</span> Storage migration
+										</span>
+										<span class="ledger-status ledger-status--open">open</span>
+									</li>
+									<li>
+										<span>
+											<span class="ledger-id">#3</span> Docs updated
+										</span>
+										<span class="ledger-status ledger-status--open">open</span>
+									</li>
+								</ul>
+								<p class="artifact-reason">{GATE_REASON}</p>
+							</div>
+						</div>
+						<figcaption>
+							Real reason string from the ledger gate on a sample three-row ledger.
+						</figcaption>
+					</figure>
 
-			<div class="project-body">
-				<div class="project-copy">
-					<p class="lead">
+					<p class="case-lead">
 						An MIT-licensed plugin that gives coding agents engineering judgment. 31
 						skills, 16 /keystone:* commands, and three hooks keep agents from calling
 						work done without evidence.
 					</p>
+
 					<InstallCommand />
 					<p class="commands">
 						/keystone:shape, grill, survey, diverge, decide, architect, critique,
 						redteam, measure, harden, +6 more
 					</p>
-				</div>
-				<div class="project-detail">
+
 					<ul class="feature-list">
 						{keystoneFeatures.map((feature) => (
 							<li key={feature.name}>
@@ -103,25 +142,6 @@ export function KeystoneSection() {
 							</li>
 						))}
 					</ul>
-
-					<div class="ledger-panel">
-						<div class="ledger-head">
-							<span class="ledger-file">.keystone/ledger.md</span>{' '}
-							<span class="ledger-detail">Illustrative detail</span>
-						</div>
-						<ul class="ledger-list">
-							{ledgerRows.map((row) => (
-								<li key={row.row} data-state={row.state}>
-									<div>
-										<span class="ledger-task">{row.task}</span>{' '}
-										<span class="ledger-note">{row.note}</span>
-									</div>
-									<span class="status-pill">{row.state}</span>
-								</li>
-							))}
-						</ul>
-						<p class="stop-state">Stop hook blocked — 2 open rows</p>
-					</div>
 				</div>
 			</div>
 		</section>

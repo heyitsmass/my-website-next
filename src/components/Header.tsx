@@ -9,14 +9,14 @@ export function Header() {
 				</a>
 				<nav class="site-nav" aria-label="Primary">
 					{sections.map((section) => (
-						<a key={section.id} href={`#${section.id}`}>
+						<a key={section.id} class="nav-section" href={`#${section.id}`}>
 							{section.label}
 						</a>
 					))}
+					<a class="contact-link" href={`mailto:${EMAIL}`}>
+						Contact
+					</a>
 				</nav>
-				<a class="contact-button" href={`mailto:${EMAIL}`}>
-					Contact
-				</a>
 			</div>
 		</header>
 	);
