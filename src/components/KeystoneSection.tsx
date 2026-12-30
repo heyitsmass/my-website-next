@@ -66,8 +66,8 @@ function InstallCommand() {
 export function KeystoneSection() {
 	return (
 		<section id="keystone" class="case" aria-labelledby="keystone-title">
-			<div class="container case-grid">
-				<aside class="case-aside">
+			<div class="case-grid">
+				<aside class="case-aside" aria-label="Keystone project details">
 					<h2 id="keystone-title">Keystone</h2>
 					<dl class="case-facts">
 						<div>

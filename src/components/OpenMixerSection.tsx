@@ -6,8 +6,8 @@ const featureIcons = [WaveIcon, StemsIcon, AutomixIcon, DecksIcon];
 export function OpenMixerSection() {
 	return (
 		<section id="openmixer" class="case" aria-labelledby="openmixer-title">
-			<div class="container case-grid">
-				<aside class="case-aside">
+			<div class="case-grid">
+				<aside class="case-aside" aria-label="OpenMixer project details">
 					<h2 id="openmixer-title">OpenMixer</h2>
 					<dl class="case-facts">
 						<div>

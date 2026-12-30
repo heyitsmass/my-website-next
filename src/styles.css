@@ -12,7 +12,7 @@
 	--color-ink-soft: #b6acb3;
 	--color-ink-muted: #938890;
 	--color-line: rgb(240 235 232 / 0.1);
-	--color-line-strong: rgb(240 235 232 / 0.24);
+	--color-line-strong: rgb(240 235 232 / 0.4);
 	--color-purple: #9a86b3;
 	--color-lilac: #bfaed2;
 	--color-blush: #d7abb5;
@@ -22,6 +22,19 @@
 	--font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 	--font-cta: 'Azeret Mono', ui-monospace, monospace;
 	--font-mono: 'Azeret Mono', ui-monospace, monospace;
+
+	/* 4-point spacing scale */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-7: 2rem;
+	--space-8: 2.5rem;
+	--space-9: 3rem;
+	--space-10: 4rem;
+	--space-11: 6rem;
 }
 
 html[data-font='dyslexic'] {
@@ -37,7 +50,7 @@ html[data-font='dyslexic'] {
 		background: var(--color-bg);
 		color: var(--color-ink);
 		scroll-behavior: smooth;
-		scroll-padding-top: calc(var(--header-height) + 16px);
+		scroll-padding-top: calc(var(--header-height) + var(--space-4));
 		scrollbar-width: thin;
 		scrollbar-color: #3a3344 var(--color-bg);
 	}
@@ -113,24 +126,24 @@ html[data-font='dyslexic'] {
 		width: 100%;
 		max-width: 1280px;
 		margin-inline: auto;
-		padding-inline: 20px;
+		padding-inline: var(--space-5);
 	}
 
 	@media (min-width: 768px) {
 		.container {
-			padding-inline: 40px;
+			padding-inline: var(--space-8);
 		}
 	}
 
 	.skip-link {
 		position: fixed;
-		top: 12px;
-		left: 12px;
+		top: var(--space-3);
+		left: var(--space-3);
 		z-index: 60;
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		padding: 0 16px;
+		padding: 0 var(--space-4);
 		border-radius: 8px;
 		background: var(--color-ink);
 		color: var(--color-bg);
@@ -161,7 +174,7 @@ html[data-font='dyslexic'] {
 		align-items: center;
 		justify-content: space-between;
 		flex-wrap: wrap;
-		gap: 8px 20px;
+		gap: var(--space-2) var(--space-5);
 		min-height: 68px;
 	}
 
@@ -171,7 +184,7 @@ html[data-font='dyslexic'] {
 		flex: 0 1 auto;
 		min-width: 0;
 		min-height: 44px;
-		gap: 8px;
+		gap: var(--space-2);
 		font-family: var(--font-display);
 		font-size: 1.08rem;
 		font-weight: 600;
@@ -202,7 +215,7 @@ html[data-font='dyslexic'] {
 		align-items: center;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		gap: 4px 24px;
+		gap: var(--space-2) var(--space-6);
 		min-width: 0;
 		max-width: 100%;
 	}
@@ -238,13 +251,13 @@ html[data-font='dyslexic'] {
 	/* Intro */
 
 	.intro {
-		padding-block: calc(var(--header-height) + 96px) clamp(48px, 6vw, 72px);
+		padding-block: calc(var(--header-height) + var(--space-11)) clamp(var(--space-9), 6vw, var(--space-10));
 	}
 
 	.intro-grid {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
-		gap: 20px 32px;
+		gap: var(--space-5) var(--space-7);
 	}
 
 	.intro-title {
@@ -252,14 +265,15 @@ html[data-font='dyslexic'] {
 	}
 
 	.intro h1 {
-		margin: 0 0 32px;
-		font-size: clamp(2.2rem, 4vw, 3.15rem);
+		margin: 0 0 var(--space-7);
+		font-size: clamp(min(2.2rem, 18vw), 4vw, 3.15rem);
+		overflow-wrap: anywhere;
 	}
 
 	.intro-role {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: var(--space-2);
 		margin: 0;
 		font-size: 0.875rem;
 		color: var(--color-ink-muted);
@@ -295,7 +309,7 @@ html[data-font='dyslexic'] {
 	}
 
 	.case {
-		padding-top: 32px;
+		padding-top: var(--space-7);
 		border-top: 1px solid var(--color-line);
 		scroll-margin-top: 84px;
 	}
@@ -303,7 +317,7 @@ html[data-font='dyslexic'] {
 	.case-grid {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
-		gap: 28px 32px;
+		gap: var(--space-7);
 	}
 
 	.case-aside {
@@ -314,7 +328,7 @@ html[data-font='dyslexic'] {
 	}
 
 	.case-aside h2 {
-		margin: 0 0 32px;
+		margin: 0 0 var(--space-7);
 		font-size: clamp(min(2rem, 12vw), 3.2vw, 2.6rem);
 		overflow-wrap: anywhere;
 	}
@@ -324,7 +338,7 @@ html[data-font='dyslexic'] {
 		display: block;
 		width: 30px;
 		height: 2px;
-		margin-top: 12px;
+		margin-top: var(--space-3);
 		border-radius: 2px;
 		background: linear-gradient(
 			90deg,
@@ -337,14 +351,14 @@ html[data-font='dyslexic'] {
 
 	.case-facts {
 		display: grid;
-		gap: 8px;
+		gap: var(--space-2);
 		margin: 0;
 	}
 
 	.case-facts div {
 		display: grid;
 		grid-template-columns: 5rem minmax(0, 1fr);
-		column-gap: 12px;
+		column-gap: var(--space-3);
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
@@ -369,8 +383,8 @@ html[data-font='dyslexic'] {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 4px;
-		margin-top: 20px;
+		gap: var(--space-2);
+		margin-top: var(--space-5);
 	}
 
 	.text-link {
@@ -379,17 +393,19 @@ html[data-font='dyslexic'] {
 		flex-wrap: wrap;
 		min-height: 44px;
 		max-width: 100%;
-		gap: 6px;
+		gap: var(--space-2);
 		overflow-wrap: anywhere;
-		border-bottom: 1px solid var(--color-line-strong);
 		color: var(--color-ink);
 		font-family: var(--font-cta);
 		font-size: 1rem;
 		font-weight: 500;
 		letter-spacing: 0.005em;
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-color: var(--color-line-strong);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 5px;
 		transition:
-			border-color 0.2s,
+			text-decoration-color 0.2s,
 			color 0.2s;
 	}
 
@@ -402,7 +418,7 @@ html[data-font='dyslexic'] {
 
 	.text-link:hover {
 		color: var(--color-lilac);
-		border-color: rgb(191 174 210 / 0.55);
+		text-decoration-color: var(--color-lilac);
 	}
 
 	.text-link:hover svg {
@@ -410,18 +426,22 @@ html[data-font='dyslexic'] {
 		transform: translate(1px, -1px);
 	}
 
+	.text-link:active {
+		color: var(--color-blush);
+	}
+
 	.case-main {
 		grid-column: 5 / span 8;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 26px;
+		gap: var(--space-6);
 	}
 
 	.work-plate {
 		display: flex;
 		flex-direction: column;
-		gap: 9px;
+		gap: var(--space-2);
 		margin: 0;
 	}
 
@@ -460,19 +480,19 @@ html[data-font='dyslexic'] {
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: 32px;
+		column-gap: var(--space-7);
 	}
 
 	.feature-list li {
-		padding: 16px 0;
+		padding: var(--space-4) 0;
 		border-top: 1px solid var(--color-line);
 	}
 
 	.feature-head {
 		display: flex;
 		align-items: center;
-		gap: 12px;
-		margin-bottom: 8px;
+		gap: var(--space-3);
+		margin-bottom: var(--space-7);
 	}
 
 	.feature-icon {
@@ -480,17 +500,17 @@ html[data-font='dyslexic'] {
 		align-items: center;
 		justify-content: center;
 		flex: none;
-		width: 30px;
-		height: 30px;
+		width: 32px;
+		height: 32px;
 		border: 1px solid var(--color-line-strong);
-		border-radius: 9px;
+		border-radius: 8px;
 		background: rgb(255 255 255 / 0.025);
 	}
 
 	.feature-icon svg {
 		display: block;
-		width: 19px;
-		height: 19px;
+		width: 20px;
+		height: 20px;
 	}
 
 	.feature-list li:nth-child(3n + 1) .feature-icon {
@@ -512,9 +532,11 @@ html[data-font='dyslexic'] {
 	}
 
 	.feature-head h3 {
+		min-width: 0;
 		margin: 0;
 		font-size: 1rem;
 		letter-spacing: -0.008em;
+		overflow-wrap: anywhere;
 	}
 
 	.feature-list p {
@@ -522,6 +544,7 @@ html[data-font='dyslexic'] {
 		font-size: 0.875rem;
 		line-height: 1.6;
 		color: var(--color-ink-soft);
+		overflow-wrap: anywhere;
 	}
 
 	/* Keystone artifact */
@@ -537,8 +560,8 @@ html[data-font='dyslexic'] {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 16px;
-		padding: 12px 16px;
+		gap: var(--space-4);
+		padding: var(--space-3) var(--space-4);
 		border-bottom: 1px solid var(--color-line);
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
@@ -549,7 +572,7 @@ html[data-font='dyslexic'] {
 	.artifact-name {
 		display: inline-flex;
 		align-items: center;
-		gap: 7px;
+		gap: var(--space-2);
 		min-width: 0;
 		max-width: 100%;
 		color: var(--color-lilac);
@@ -572,8 +595,8 @@ html[data-font='dyslexic'] {
 	.artifact-body {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
-		padding: 16px 16px 18px;
+		gap: var(--space-3);
+		padding: var(--space-4) var(--space-4) var(--space-5);
 	}
 
 	.artifact-cmd,
@@ -604,10 +627,11 @@ html[data-font='dyslexic'] {
 
 	.ledger-mini li {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 16px;
-		padding: 8px 0;
+		gap: var(--space-4);
+		padding: var(--space-2) 0;
 		border-top: 1px solid var(--color-line);
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
@@ -617,6 +641,11 @@ html[data-font='dyslexic'] {
 
 	.ledger-mini li:last-child {
 		border-bottom: 1px solid var(--color-line);
+	}
+
+	.ledger-mini li > span:first-child {
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.ledger-id {
@@ -633,7 +662,7 @@ html[data-font='dyslexic'] {
 	}
 
 	.artifact-reason {
-		padding-top: 12px;
+		padding-top: var(--space-3);
 		border-top: 1px solid var(--color-line);
 		color: var(--color-ink);
 	}
@@ -644,17 +673,18 @@ html[data-font='dyslexic'] {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 10px;
-		padding: 9px 9px 9px 14px;
+		gap: var(--space-3);
+		padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
 		border: 1px solid var(--color-line);
 		border-radius: 10px;
 		background: var(--color-surface);
 	}
 
 	.install pre {
-		flex: 1;
+		flex: 1 1 12rem;
 		min-width: 0;
 		margin: 0;
+		overflow-wrap: anywhere;
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
 		line-height: 1.55;
@@ -665,8 +695,9 @@ html[data-font='dyslexic'] {
 
 	.copy-button {
 		flex: none;
+		max-width: 100%;
 		min-height: 44px;
-		padding: 0 16px;
+		padding: 0 var(--space-4);
 		border: 1px solid var(--color-line-strong);
 		border-radius: 7px;
 		background: transparent;
@@ -694,7 +725,7 @@ html[data-font='dyslexic'] {
 	}
 
 	.commands {
-		margin: -8px 0 0;
+		margin: calc(var(--space-2) * -1) 0 0;
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
 		line-height: 1.7;
@@ -708,7 +739,7 @@ html[data-font='dyslexic'] {
 		display: inline-flex;
 		align-items: center;
 		flex: none;
-		gap: 8px;
+		gap: var(--space-2);
 		min-height: 44px;
 		padding: 0;
 		border: 0;
@@ -721,10 +752,6 @@ html[data-font='dyslexic'] {
 		white-space: nowrap;
 		cursor: pointer;
 		transition: color 0.2s;
-	}
-
-	.font-toggle:active .toggle-thumb {
-		transform: scale(0.9);
 	}
 
 	.font-toggle:hover {
@@ -771,6 +798,14 @@ html[data-font='dyslexic'] {
 		background: var(--color-lilac);
 	}
 
+	.font-toggle:active .toggle-thumb {
+		transform: scale(0.9);
+	}
+
+	.font-toggle[aria-checked='true']:active .toggle-thumb {
+		transform: translateX(12px) scale(0.9);
+	}
+
 	.toggle-text-short {
 		display: none;
 	}
@@ -779,7 +814,7 @@ html[data-font='dyslexic'] {
 
 	.site-footer {
 		border-top: 1px solid var(--color-line);
-		padding-block: 28px 40px;
+		padding-block: var(--space-7) var(--space-8);
 	}
 
 	.footer-inner {
@@ -787,7 +822,7 @@ html[data-font='dyslexic'] {
 		align-items: center;
 		justify-content: space-between;
 		flex-wrap: wrap;
-		gap: 14px 24px;
+		gap: var(--space-4) var(--space-6);
 	}
 
 	.footer-copy {
@@ -799,7 +834,7 @@ html[data-font='dyslexic'] {
 	.footer-links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 20px;
+		gap: var(--space-5);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -809,7 +844,7 @@ html[data-font='dyslexic'] {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		gap: 4px;
+		gap: var(--space-1);
 		font-family: var(--font-cta);
 		font-size: 0.875rem;
 		font-weight: 500;
@@ -832,15 +867,19 @@ html[data-font='dyslexic'] {
 		color: var(--color-blush);
 	}
 
+	.footer-links a:active {
+		color: var(--color-ink);
+	}
+
 	@media (max-width: 900px) {
 		.site-nav {
-			gap: 4px 16px;
+			gap: var(--space-2) var(--space-4);
 		}
 
 		.intro-grid,
 		.case-grid {
 			grid-template-columns: minmax(0, 1fr);
-			gap: 24px 0;
+			gap: var(--space-6) 0;
 		}
 
 		.intro-title,
@@ -854,7 +893,7 @@ html[data-font='dyslexic'] {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
 			align-items: start;
-			column-gap: 24px;
+			column-gap: var(--space-6);
 			row-gap: 0;
 		}
 
@@ -866,8 +905,8 @@ html[data-font='dyslexic'] {
 			grid-column: 1 / -1;
 			flex-direction: row;
 			flex-wrap: wrap;
-			gap: 4px 20px;
-			margin-top: 20px;
+			gap: var(--space-2) var(--space-5);
+			margin-top: var(--space-5);
 		}
 
 		.intro-copy {
@@ -877,15 +916,15 @@ html[data-font='dyslexic'] {
 
 	@media (max-width: 680px) {
 		.header-inner {
-			gap: 8px 12px;
+			gap: var(--space-2) var(--space-3);
 		}
 
 		.site-nav {
-			gap: 4px 10px;
+			gap: var(--space-2) var(--space-3);
 		}
 
 		html[data-font='dyslexic'] .brand {
-			gap: 7px;
+			gap: var(--space-2);
 			font-size: 0.86rem;
 		}
 
@@ -895,7 +934,7 @@ html[data-font='dyslexic'] {
 		}
 
 		html[data-font='dyslexic'] .font-toggle {
-			gap: 6px;
+			gap: var(--space-2);
 		}
 
 		.site-nav .nav-section {
@@ -903,7 +942,7 @@ html[data-font='dyslexic'] {
 		}
 
 		.brand {
-			gap: 8px;
+			gap: var(--space-2);
 			font-size: 1.02rem;
 		}
 
@@ -922,19 +961,13 @@ html[data-font='dyslexic'] {
 		}
 
 		.feature-list {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.artifact-bar {
 			flex-direction: column;
 			align-items: flex-start;
-			gap: 2px;
-		}
-	}
-
-	@media (max-width: 380px) {
-		.toggle-text-short {
-			display: none;
+			gap: var(--space-1);
 		}
 	}
 
@@ -962,5 +995,5 @@ html[data-font='dyslexic'] .intro-copy {
 
 html[data-font='dyslexic'] .case-facts div {
 	grid-template-columns: max-content minmax(0, 1fr);
-	column-gap: 12px;
+	column-gap: var(--space-3);
 }

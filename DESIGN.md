@@ -8,7 +8,7 @@ A restrained, content-first portfolio on plum-charcoal: warm off-white text, an 
 - **Canvas** (`bg`): `#131114`, plum-charcoal page ground and sticky header.
 - **Surface** (`surface`, `surface-2`): `#1a171d`, `#231e29`, media frame backing, artifact panel, install row, hover fills.
 - **Ink** (`ink`, `ink-soft`, `ink-muted`): `#f0ebe8`, `#b6acb3`, `#938890`, headings/emphasis, body copy, captions and metadata.
-- **Hairline** (`line`, `line-strong`): `rgb(240 235 232 / 0.1)` and `0.24`, borders, dividers, underlines.
+- **Hairline** (`line`, `line-strong`): `rgb(240 235 232 / 0.1)` for decorative dividers and `rgb(240 235 232 / 0.4)` for functional boundaries (toggle track, Copy button, link underline). The strong boundary composites to 3.4:1 on both canvas and surface, clearing the 3:1 control/underline requirement.
 - **Matte accent trio:** purple `#9a86b3`, lilac `#bfaed2`, blush `#d7abb5`, quiet accents only: Contact link (blush), heading accent rule (purple → lilac → blush), feature icon chips (rotating trio), text-link and footer icons (lilac/blush hover), open ledger status (lilac), selection and focus outline (lilac), brand mark (lilac with blush dot).
 
 Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; lilac 9.1:1; matte purple 5.8:1; muted on surface 5.2:1.
@@ -16,14 +16,16 @@ Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; li
 ## Typography
 - **Display / headings:** **Fraunces** variable (400 to 600, self-hosted `/fonts/fraunces-*.woff2`) at weight 500 for h1/h2, tracking -0.022em, line-height 1 with 32px bottom margin; brand wordmark Fraunces 600. Feature h3 is 16px minimum; semantic ASCII h1/h2 in DOM.
 - **Body / controls / feature titles:** **Instrument Sans** variable (400 to 700, self-hosted `/fonts/instrument-sans-*.woff2`). Type floors: primary copy and button labels 16px minimum; support text, captions, metadata, nav and footer links 14px minimum. Intro statement `clamp(1.16rem, 1.7vw, 1.4rem)`; feature titles 16px/600; feature descriptions 14px.
-- **CTA and code/data:** **Azeret Mono** 400–500 for calls to action (Contact link, project text links, Copy button, footer links) and for code/data (install command, `/keystone` command list, ledger gate artifact). The font size stays at 11.5px or above; CTA links use 500 weight with slight tracking.
+- **CTA and code/data:** **Azeret Mono** 400 to 500 for calls to action (Contact link, project text links, Copy button, footer links) and for code/data (install command, `/keystone` command list, ledger gate artifact). Calls to action use 16px at 500 weight with slight tracking; support and artifact data use 14px minimum.
 
 ## Spacing & Layout
+
+- 4-point scale defined in `@theme` as `--space-1` (4px) through `--space-11` (96px), using rem so spacing follows user text size. Layout gaps, paddings and margins use these tokens; no ad hoc px values remain in spacing declarations.
 - Container max-width 1280px; 20px gutters mobile, 40px from 768px.
 - Sticky 68px header (69px painted). Header measures itself with ResizeObserver into `--header-height`; intro padding-top is `var(--header-height) + 96px`; `html` scroll-padding-top is `var(--header-height) + 16px`.
 - 12-column grid with 32px column gaps. Intro: title columns 1–4, statement columns 6–12. Case: aside columns 1–3, main columns 5–12. At ≤900px both collapse to one column with 24px row gap and zero column gap on mobile.
 - Display headings (`h1`, `h2`) use line-height 1 and 32px bottom margin. All interactive targets are at least 44px high; spacing between adjacent targets is at least 8px. Reflow verified at 320–1440px at 100% and 200% text size with no horizontal overflow.
-- Media frame and artifact panel: 12px radius, one 1px hairline border, no shadow. Install row: 10px radius. Copy button: 7px radius. Feature icon chips: 30px squares at 9px radius. No pills.
+- Media frame and artifact panel: 12px radius, one 1px hairline border, no shadow. Install row: 10px radius. Copy button: 7px radius. Feature icon chips: 32px squares at 8px radius. No pills.
 - Elevation is a single hairline border; no shadows, glows, or blur.
 
 ## Artifacts (Real Evidence Only)
@@ -42,7 +44,7 @@ Icons are decorative (`aria-hidden`) beside text labels and never replace labels
 ## Components
 - **Header:** Fraunces wordmark with lilac/blush mark; OpenMixer and Keystone nav links hover lilac; Contact is the blush accent link (`mailto:contact@heyitsmass.dev`). Section links hide below 680px.
 - **Intro:** asymmetry 4/7, Fraunces h1, role line with lilac dot, Instrument Sans statement.
-- **Case section:** hairline top rule; left aside with Fraunces h2 + short purple→lilac→blush rule, definition-list facts, underlined text links with lilac arrows; right main column with artifact plate, lead paragraph, 2-column hairline-topped feature list with 30px accent icon chips.
+- **Case section:** hairline top rule; left aside with Fraunces h2 + short purple→lilac→blush rule, definition-list facts, underlined text links with lilac arrows; right main column with artifact plate, lead paragraph, 2-column hairline-topped feature list with 32px accent icon chips; feature headings sit 32px above their descriptions. Each aside carries an accessible name (`OpenMixer project details`, `Keystone project details`).
 - **Install row:** hairline surface row with monospace command and modest Copy button (hover lilac border/text), live Copied/failed status.
 - **Footer:** hairline top; copyright left; social links with lilac/blush arrow icons.
 
@@ -52,7 +54,7 @@ Icons are decorative (`aria-hidden`) beside text labels and never replace labels
 - **CTA / code:** Azeret Mono (Contact link, project text links, Copy button, footer links, install command, command list, ledger artifact).
 
 ## Dyslexic Friendly Mode
-- **Toggle:** header switch labelled "Dyslexic friendly" on desktop (compact switch on small screens), `role="switch"`, `aria-checked`, `aria-label="Dyslexic friendly fonts"` and a polite live status message. Preference is stored in `localStorage` under `font-preference` and applied before paint by a small inline head script to avoid a font flash.
+- **Toggle:** header switch labelled "Dyslexic friendly" on desktop and "Aa" on small screens at every width, `role="switch"`, `aria-checked`, `aria-label="Dyslexic friendly fonts"` and a polite live status message. Preference is stored in `localStorage` under `font-preference` and applied before paint by a small inline head script to avoid a font flash.
 - **Font swap:** activating sets `html[data-font='dyslexic']`, overriding the display, sans, CTA and mono font tokens to self-hosted **Lexend** variable from Google Fonts (`public/fonts/lexend-*.woff2`, weights 400 to 700). Headings become weight 700 with looser line-height, body copy gains slight letter/word spacing, and facts labels use max-content columns so nothing overlaps.
 - **Layout:** checked at 320, 360, 390, 768, 1024 and 1440px in both modes with zero horizontal overflow.
 
