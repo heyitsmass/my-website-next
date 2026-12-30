@@ -5,11 +5,13 @@ North Star: **"Dark Editorial Workbench"**
 A restrained, content-first portfolio on plum-charcoal: warm off-white text, an expressive **Fraunces** serif for display headings, Instrument Sans for body/UI, and a 12-column asymmetric editorial grid. Real product artifacts lead, an actual OpenMixer interface screenshot from the repository and the real Keystone ledger gate output on a sample ledger. Matte purple, lilac and blush accents add warmth through hand-drawn line icons, feature icon chips, a short heading rule, links and hovers, toned down so the page stays quiet. No AI concept renders, pill clusters, glow, oversized hero, or drafting-sheet technical chrome.
 
 ## Color
-- **Canvas** (`bg`): `#131114`, plum-charcoal page ground and sticky header.
-- **Surface** (`surface`, `surface-2`): `#1a171d`, `#231e29`, media frame backing, artifact panel, install row, hover fills.
-- **Ink** (`ink`, `ink-soft`, `ink-muted`): `#f0ebe8`, `#b6acb3`, `#938890`, headings/emphasis, body copy, captions and metadata.
-- **Hairline** (`line`, `line-strong`): `rgb(240 235 232 / 0.1)` for decorative dividers and `rgb(240 235 232 / 0.4)` for functional boundaries (toggle track, Copy button, link underline). The strong boundary composites to 3.4:1 on both canvas and surface, clearing the 3:1 control/underline requirement.
-- **Matte accent trio:** purple `#9a86b3`, lilac `#bfaed2`, blush `#d7abb5`, quiet accents only: Contact link (blush), heading accent rule (purple → lilac → blush), feature icon chips (rotating trio), text-link and footer icons (lilac/blush hover), open ledger status (lilac), selection and focus outline (lilac), brand mark (lilac with blush dot).
+Color tokens live in `:root` in `src/styles.css` using the UI Colors scheme: semantic names, an **hsl() fallback** first, then **oklch() overrides** inside `@supports (color: oklch(0% 0 0))`. Site aliases (`--color-bg`, `--color-ink`, `--color-lilac` and so on) map to the semantic tokens so components never hard-code color literals.
+
+- **Backgrounds:** `--bg-dark` `hsl(270 12% 3%)` / `oklch(0.13 0.008 315)`, `--bg` `hsl(280 8% 7%)` / `oklch(0.181 0.007 315)` (canvas, `#131114`), `--bg-light` `hsl(270 12% 10%)` / `oklch(0.211 0.012 308)` (surface, `#1a171d`), `--bg-lighter` `hsl(267 15% 14%)` / `oklch(0.246 0.022 305)` (surface-2, `#231e29`).
+- **Text:** `--text` `hsl(22 21% 93%)` / `oklch(0.943 0.007 53)`, `--text-soft` `hsl(318 6% 69%)` / `oklch(0.755 0.015 336)`, `--text-muted` `hsl(316 5% 55%)` / `oklch(0.639 0.018 335)`.
+- **Borders and highlight:** `--border-muted` `hsl(262 8% 19%)` / `oklch(0.3 0.015 305)` for decorative dividers, `--highlight` `hsl(264 8% 42%)` / `oklch(0.51 0.025 305)` for lifted edges, and `--border` `hsl(278 5% 42%)` / `oklch(0.52 0.02 315)` for functional boundaries (toggle track, Copy button, link underline). `--border` clears 3.2:1 against the surface and 3.4:1 against the canvas.
+- **Matte accent trio:** `--primary` lilac `hsl(268 29% 75%)` / `oklch(0.777 0.054 307)`, `--secondary` blush `hsl(346 35% 76%)` / `oklch(0.784 0.053 3)`, `--tertiary` purple `hsl(267 23% 61%)` / `oklch(0.654 0.069 305)`, with matching `-soft` and `-edge` alpha tokens for icon chips. Quiet accents only: Contact link (blush), heading accent rule (purple to lilac to blush), feature icon chips (rotating trio), text-link and footer icons (lilac/blush hover), open ledger status (lilac), selection and focus outline (lilac), brand mark (lilac with blush dot).
+- **Status roles:** `--danger`, `--warning`, `--success`, `--info` use muted hsl fallbacks and oklch overrides for future state messaging.
 
 Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; lilac 9.1:1; matte purple 5.8:1; muted on surface 5.2:1.
 

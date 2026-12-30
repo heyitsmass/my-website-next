@@ -43,8 +43,9 @@
 			"line": {
 				"role": "neutral",
 				"displayName": "Hairline",
-				"canonical": "rgba(240, 235, 232, 0.1)",
-				"tonalRamp": ["rgba(240, 235, 232, 0.04)", "rgba(240, 235, 232, 0.1)", "rgba(240, 235, 232, 0.4)", "rgba(240, 235, 232, 0.36)", "rgba(240, 235, 232, 0.52)", "rgba(240, 235, 232, 0.7)", "rgba(240, 235, 232, 0.86)", "#f0ebe8"]
+				"canonical": "oklch(0.3 0.015 305)",
+				"fallback": "hsl(262 8% 19%)",
+				"tonalRamp": ["#080709", "#131114", "#1a171d", "#231e29", "#2f2c34", "#6d6671", "#b6acb3", "#f0ebe8"]
 			},
 			"purple": {
 				"role": "secondary",

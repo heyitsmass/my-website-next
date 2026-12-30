@@ -5,19 +5,6 @@
 
 /* Dark Editorial Workbench: plum charcoal, matte purple/lilac/blush accents, Fraunces display. */
 @theme {
-	--color-bg: #131114;
-	--color-surface: #1a171d;
-	--color-surface-2: #231e29;
-	--color-ink: #f0ebe8;
-	--color-ink-soft: #b6acb3;
-	--color-ink-muted: #938890;
-	--color-line: rgb(240 235 232 / 0.1);
-	--color-line-strong: rgb(240 235 232 / 0.4);
-	--color-purple: #9a86b3;
-	--color-lilac: #bfaed2;
-	--color-blush: #d7abb5;
-	--color-accent: #d7abb5;
-
 	--font-display: 'Fraunces', Georgia, serif;
 	--font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 	--font-cta: 'Azeret Mono', ui-monospace, monospace;
@@ -37,6 +24,77 @@
 	--space-11: 6rem;
 }
 
+/* UI color scheme: hsl fallback first, oklch override second. */
+:root {
+	/* hsl (fallback color) */
+	--bg-dark: hsl(270 12% 3%);
+	--bg: hsl(280 8% 7%);
+	--bg-light: hsl(270 12% 10%);
+	--bg-lighter: hsl(267 15% 14%);
+	--text: hsl(22 21% 93%);
+	--text-soft: hsl(318 6% 69%);
+	--text-muted: hsl(316 5% 55%);
+	--highlight: hsl(264 8% 42%);
+	--border: hsl(278 5% 42%);
+	--border-muted: hsl(262 8% 19%);
+	--primary: hsl(268 29% 75%);
+	--secondary: hsl(346 35% 76%);
+	--tertiary: hsl(267 23% 61%);
+	--primary-soft: hsl(268 29% 75% / 0.09);
+	--primary-edge: hsl(268 29% 75% / 0.3);
+	--secondary-soft: hsl(346 35% 76% / 0.09);
+	--secondary-edge: hsl(346 35% 76% / 0.3);
+	--tertiary-soft: hsl(267 23% 61% / 0.11);
+	--tertiary-edge: hsl(267 23% 61% / 0.3);
+	--danger: hsl(9 26% 64%);
+	--warning: hsl(52 19% 57%);
+	--success: hsl(146 17% 59%);
+	--info: hsl(217 28% 65%);
+
+	/* semantic aliases */
+	--color-bg: var(--bg);
+	--color-surface: var(--bg-light);
+	--color-surface-2: var(--bg-lighter);
+	--color-ink: var(--text);
+	--color-ink-soft: var(--text-soft);
+	--color-ink-muted: var(--text-muted);
+	--color-line: var(--border-muted);
+	--color-line-strong: var(--border);
+	--color-purple: var(--tertiary);
+	--color-lilac: var(--primary);
+	--color-blush: var(--secondary);
+	--color-accent: var(--secondary);
+}
+
+@supports (color: oklch(0% 0 0)) {
+	:root {
+		/* oklch */
+		--bg-dark: oklch(0.13 0.008 315);
+		--bg: oklch(0.181 0.007 315);
+		--bg-light: oklch(0.211 0.012 308);
+		--bg-lighter: oklch(0.246 0.022 305);
+		--text: oklch(0.943 0.007 53);
+		--text-soft: oklch(0.755 0.015 336);
+		--text-muted: oklch(0.639 0.018 335);
+		--highlight: oklch(0.51 0.025 305);
+		--border: oklch(0.52 0.02 315);
+		--border-muted: oklch(0.3 0.015 305);
+		--primary: oklch(0.777 0.054 307);
+		--secondary: oklch(0.784 0.053 3);
+		--tertiary: oklch(0.654 0.069 305);
+		--primary-soft: oklch(0.777 0.054 307 / 0.09);
+		--primary-edge: oklch(0.777 0.054 307 / 0.3);
+		--secondary-soft: oklch(0.784 0.053 3 / 0.09);
+		--secondary-edge: oklch(0.784 0.053 3 / 0.3);
+		--tertiary-soft: oklch(0.654 0.069 305 / 0.11);
+		--tertiary-edge: oklch(0.654 0.069 305 / 0.3);
+		--danger: oklch(0.7 0.05 30);
+		--warning: oklch(0.7 0.05 100);
+		--success: oklch(0.7 0.05 160);
+		--info: oklch(0.7 0.05 260);
+	}
+}
+
 html[data-font='dyslexic'] {
 	--font-display: 'Lexend', 'Instrument Sans', ui-sans-serif, sans-serif;
 	--font-sans: 'Lexend', 'Instrument Sans', ui-sans-serif, sans-serif;
@@ -52,7 +110,7 @@ html[data-font='dyslexic'] {
 		scroll-behavior: smooth;
 		scroll-padding-top: calc(var(--header-height) + var(--space-4));
 		scrollbar-width: thin;
-		scrollbar-color: #3a3344 var(--color-bg);
+		scrollbar-color: var(--border) var(--color-bg);
 	}
 
 	body {
@@ -504,7 +562,7 @@ html[data-font='dyslexic'] {
 		height: 32px;
 		border: 1px solid var(--color-line-strong);
 		border-radius: 8px;
-		background: rgb(255 255 255 / 0.025);
+		background: color-mix(in srgb, var(--text) 3%, transparent);
 	}
 
 	.feature-icon svg {
@@ -515,20 +573,20 @@ html[data-font='dyslexic'] {
 
 	.feature-list li:nth-child(3n + 1) .feature-icon {
 		color: var(--color-purple);
-		border-color: rgb(154 134 179 / 0.3);
-		background: rgb(154 134 179 / 0.11);
+		border-color: var(--tertiary-edge);
+		background: var(--tertiary-soft);
 	}
 
 	.feature-list li:nth-child(3n + 2) .feature-icon {
 		color: var(--color-lilac);
-		border-color: rgb(191 174 210 / 0.3);
-		background: rgb(191 174 210 / 0.09);
+		border-color: var(--primary-edge);
+		background: var(--primary-soft);
 	}
 
 	.feature-list li:nth-child(3n + 3) .feature-icon {
 		color: var(--color-blush);
-		border-color: rgb(215 171 181 / 0.3);
-		background: rgb(215 171 181 / 0.09);
+		border-color: var(--secondary-edge);
+		background: var(--secondary-soft);
 	}
 
 	.feature-head h3 {
@@ -715,7 +773,7 @@ html[data-font='dyslexic'] {
 
 	.copy-button:hover {
 		background: var(--color-surface-2);
-		border-color: rgb(191 174 210 / 0.5);
+		border-color: color-mix(in srgb, var(--primary) 50%, transparent);
 		color: var(--color-lilac);
 	}
 
@@ -789,8 +847,8 @@ html[data-font='dyslexic'] {
 	}
 
 	.font-toggle[aria-checked='true'] .toggle-track {
-		border-color: rgb(191 174 210 / 0.6);
-		background: rgb(191 174 210 / 0.2);
+		border-color: color-mix(in srgb, var(--primary) 60%, transparent);
+		background: color-mix(in srgb, var(--primary) 20%, transparent);
 	}
 
 	.font-toggle[aria-checked='true'] .toggle-thumb {
