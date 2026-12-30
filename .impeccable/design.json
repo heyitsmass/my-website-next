@@ -1,0 +1,229 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-30T07:15:00.000Z",
+	"title": "Design System: Brandon Cannon Portfolio",
+	"extensions": {
+		"colorMeta": {
+			"film": {
+				"role": "neutral",
+				"displayName": "Drafting Film",
+				"canonical": "#0d1a17",
+				"tonalRamp": ["#030706", "#07100e", "#0d1a17", "#162c25", "#224136", "#345c4d", "#5d8072", "#a6bcb1"]
+			},
+			"film-deep": {
+				"role": "neutral",
+				"displayName": "Deep Film",
+				"canonical": "#09110f",
+				"tonalRamp": ["#020504", "#050b09", "#09110f", "#10201b", "#193027", "#29473a", "#446355", "#829a8e"]
+			},
+			"film-lift": {
+				"role": "neutral",
+				"displayName": "Lifted Film",
+				"canonical": "#13231f",
+				"tonalRamp": ["#040907", "#09120f", "#13231f", "#1d372f", "#2a4d41", "#3d6a59", "#5a8a77", "#9db8aa"]
+			},
+			"ivory": {
+				"role": "neutral",
+				"displayName": "Drafting Ivory",
+				"canonical": "#ece8dd",
+				"tonalRamp": ["#151411", "#2d2a23", "#4d483c", "#736c5c", "#9e9684", "#c7c0b0", "#ece8dd", "#fbf9f4"]
+			},
+			"ivory-soft": {
+				"role": "neutral",
+				"displayName": "Soft Ivory",
+				"canonical": "#b6c2b6",
+				"tonalRamp": ["#121713", "#232d25", "#3d4a40", "#596b5d", "#7d9282", "#9dac9e", "#b6c2b6", "#dbe2da"]
+			},
+			"revision-orange": {
+				"role": "primary",
+				"displayName": "Revision Orange",
+				"canonical": "#ff5a1f",
+				"tonalRamp": ["#2a0c04", "#561707", "#81230c", "#ad3011", "#d94117", "#ff5a1f", "#ff8a62", "#ffc4ae"]
+			},
+			"grid": {
+				"role": "neutral",
+				"displayName": "Drafting Grid",
+				"canonical": "#1c342d",
+				"tonalRamp": ["#07100e", "#0c1916", "#122520", "#1c342d", "#294a40", "#3b6457", "#5b8576", "#a3b8ae"]
+			},
+			"grid-major": {
+				"role": "neutral",
+				"displayName": "Major Grid",
+				"canonical": "#28453d",
+				"tonalRamp": ["#091210", "#101f1b", "#1a312a", "#28453d", "#3a5f53", "#52796b", "#7fa391", "#b8cac0"]
+			},
+			"line": {
+				"role": "neutral",
+				"displayName": "Hairline",
+				"canonical": "rgba(236, 232, 221, 0.22)",
+				"tonalRamp": ["rgba(236, 232, 221, 0.06)", "rgba(236, 232, 221, 0.12)", "rgba(236, 232, 221, 0.22)", "rgba(236, 232, 221, 0.34)", "rgba(236, 232, 221, 0.48)", "rgba(236, 232, 221, 0.64)", "rgba(236, 232, 221, 0.82)", "#ece8dd"]
+			},
+			"rule": {
+				"role": "neutral",
+				"displayName": "Schedule Rule",
+				"canonical": "rgba(236, 232, 221, 0.36)",
+				"tonalRamp": ["rgba(236, 232, 221, 0.10)", "rgba(236, 232, 221, 0.18)", "rgba(236, 232, 221, 0.28)", "rgba(236, 232, 221, 0.36)", "rgba(236, 232, 221, 0.48)", "rgba(236, 232, 221, 0.62)", "rgba(236, 232, 221, 0.78)", "#ece8dd"]
+			},
+			"line-ink": {
+				"role": "neutral",
+				"displayName": "Ink Line",
+				"canonical": "rgba(13, 26, 23, 0.3)",
+				"tonalRamp": ["rgba(13, 26, 23, 0.08)", "rgba(13, 26, 23, 0.14)", "rgba(13, 26, 23, 0.22)", "rgba(13, 26, 23, 0.3)", "rgba(13, 26, 23, 0.42)", "rgba(13, 26, 23, 0.56)", "rgba(13, 26, 23, 0.72)", "rgba(13, 26, 23, 0.9)"]
+			}
+		},
+		"typographyMeta": {
+			"display": {
+				"displayName": "Display",
+				"purpose": "Poster-scale hero title OPENMIXER; condensed drafted lettering."
+			},
+			"headline": {
+				"displayName": "Headline",
+				"purpose": "Section headings; uppercase condensed type."
+			},
+			"title": {
+				"displayName": "Title",
+				"purpose": "Project names in schedules and revision rows."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Reading copy, lead paragraphs, and descriptions."
+			},
+			"label": {
+				"displayName": "Label / Mono",
+				"purpose": "Callout numbers, metadata, commands, tags, captions, and nav; never below 11px."
+			}
+		},
+		"shadows": [],
+		"motion": [
+			{
+				"name": "state-fade",
+				"value": "opacity 0.25s, stroke 0.25s",
+				"purpose": "Active cutaway layer and tag linework transitions."
+			},
+			{
+				"name": "control-hover",
+				"value": "background-color 0.15s, color 0.15s, border-color 0.15s",
+				"purpose": "Button and link state transitions."
+			},
+			{
+				"name": "reduced-motion",
+				"value": "prefers-reduced-motion: reduce",
+				"purpose": "Disables transitions and smooth scrolling; content stays visible."
+			}
+		],
+		"breakpoints": [
+			{ "name": "sheet-small", "value": "640px" },
+			{ "name": "sheet-two-col", "value": "600px" },
+			{ "name": "sheet-schedules", "value": "760px" },
+			{ "name": "sheet-wide-hero", "value": "800px" },
+			{ "name": "mobile-contact-block", "value": "959px" },
+			{ "name": "desktop-title-block", "value": "960px" }
+		]
+	},
+	"components": [
+		{
+			"name": "Contact CTA",
+			"kind": "button",
+			"refersTo": "contact-cta",
+			"description": "The single primary action; solid revision orange with film text and a drawn arrow.",
+			"html": "<a class=\"ds-contact-cta\" href=\"mailto:contact@heyitsmass.dev\">Contact <svg class=\"ds-contact-arrow\" viewBox=\"0 0 24 16\" aria-hidden=\"true\"><path d=\"M1 8h21M15 2l7 6-7 6\"/></svg></a>",
+			"css": ".ds-contact-cta { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 6px 16px; background: #ff5a1f; color: #0d1a17; border: 1px solid #ff5a1f; border-radius: 2px; font: 600 1.8rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-contact-cta:hover { background: transparent; color: #0d1a17; border-color: #0d1a17; } .ds-contact-cta:focus-visible { outline: 2px solid #0d1a17; outline-offset: 3px; } .ds-contact-arrow { width: 22px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }"
+		},
+		{
+			"name": "Outline Button",
+			"kind": "button",
+			"refersTo": "outline-button",
+			"description": "Secondary link button; transparent ground with 1px border, orange variant for site links.",
+			"html": "<a class=\"ds-btn-outline\" href=\"https://openmixer.dev\">OpenMixer.dev</a>",
+			"css": ".ds-btn-outline { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid #ff5a1f; border-radius: 2px; background: transparent; color: #ff5a1f; font: 500 0.75rem/1.6 'Azeret Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn-outline:hover { background: #13231f; } .ds-btn-outline:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 3px; }"
+		},
+		{
+			"name": "Callout Selector",
+			"kind": "button",
+			"refersTo": "callout-active",
+			"description": "Numbered module control; selected state uses outline and text, never solid orange.",
+			"html": "<button class=\"ds-callout ds-callout--active\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-callout-num\">01</span> Audio engine</button>",
+			"css": ".ds-callout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 8px; width: 100%; min-height: 52px; padding: 8px 12px; background: #0d1a17; color: #ece8dd; border: 1px solid rgba(236,232,221,0.22); border-radius: 2px; text-align: left; font: 500 1.2rem/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-callout:hover { border-color: #ece8dd; } .ds-callout--active { background: #13231f; border-color: #ff5a1f; color: #ff5a1f; } .ds-callout:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 3px; } .ds-callout-num { font: 500 0.6875rem/1.6 'Azeret Mono', ui-monospace, monospace; }"
+		},
+		{
+			"name": "Title Block Navigation Row",
+			"kind": "nav",
+			"refersTo": "nav-row-active",
+			"description": "Section link in the fixed ivory title block; active row is an orange outline and orange text.",
+			"html": "<a class=\"ds-nav-row ds-nav-row--active\" href=\"#openmixer\" aria-current=\"location\"><span class=\"ds-nav-num\">01</span> OpenMixer</a>",
+			"css": ".ds-nav-row { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border: 1px solid transparent; border-radius: 2px; color: #0d1a17; font: 500 1.2rem/1.2 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; text-decoration: none; } .ds-nav-row:hover { border-color: #0d1a17; } .ds-nav-row--active { border-color: #ff5a1f; color: #ff5a1f; } .ds-nav-row:focus-visible { outline: 2px solid #0d1a17; outline-offset: 3px; } .ds-nav-num { font: 500 0.6875rem/1.6 'Azeret Mono', ui-monospace, monospace; }"
+		},
+		{
+			"name": "Numbered Drawing Tag",
+			"kind": "custom",
+			"description": "Interactive callout tag attached to an isometric cutaway layer by a dashed leader.",
+			"html": "<button class=\"ds-tag\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-tag-num\">01</span><span class=\"ds-tag-label\">ENGINE</span></button>",
+			"css": ".ds-tag { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: linear-gradient(90deg, #ff5a1f 0 34px, transparent 34px); color: #ece8dd; border: 0; font: 500 0.875rem/1.6 'Azeret Mono', ui-monospace, monospace; letter-spacing: 0.04em; cursor: pointer; } .ds-tag-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 26px; border: 1.6px solid #ff5a1f; background: #0d1a17; color: #ff5a1f; font: 500 0.875rem/1.6 'Azeret Mono', ui-monospace, monospace; } .ds-tag:hover .ds-tag-num, .ds-tag:focus-visible .ds-tag-num { box-shadow: inset 0 0 0 1px #ff5a1f; } .ds-tag:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 3px; }"
+		},
+		{
+			"name": "Sheet Index Strip",
+			"kind": "nav",
+			"description": "Fixed bottom five-cell navigation; active cell has revision-orange text and 3px top rule.",
+			"html": "<nav class=\"ds-sheet-index\" aria-label=\"Sheet index\"><a href=\"#openmixer\" aria-current=\"location\"><span>01</span><span>OPENMIXER</span></a><a href=\"#keystone\"><span>02</span><span>KEYSTONE</span></a><a href=\"#range\"><span>03</span><span>RANGE</span></a><a href=\"#process\"><span>04</span><span>PROCESS</span></a><a class=\"ds-sheet-contact\" href=\"#contact\"><span>05</span><span>CONTACT</span></a></nav>",
+			"css": ".ds-sheet-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 46px; background: #09110f; border-top: 1px solid rgba(236,232,221,0.22); } .ds-sheet-index a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ece8dd; border-left: 1px solid rgba(236,232,221,0.22); font: 500 0.6875rem/1.5 'Azeret Mono', ui-monospace, monospace; letter-spacing: 0.01em; text-transform: uppercase; text-decoration: none; } .ds-sheet-index a:first-child { border-left: 0; } .ds-sheet-index a:hover { background: #13231f; } .ds-sheet-index a[aria-current] { color: #ff5a1f; } .ds-sheet-index a[aria-current]::before { content: ''; position: absolute; inset: -1px 0 auto 0; border-top: 3px solid #ff5a1f; } .ds-sheet-index a:focus-visible { outline: 2px solid #ff5a1f; outline-offset: -3px; } .ds-sheet-contact { background: #ff5a1f; color: #0d1a17 !important; }"
+		},
+		{
+			"name": "Ledger Schedule Panel",
+			"kind": "card",
+			"refersTo": "ledger-panel",
+			"description": "Illustrative ledger-gate detail; deep film ground with 1px borders and ruled rows.",
+			"html": "<div class=\"ds-ledger\"><div class=\"ds-ledger-head\">.keystone/ledger.md — illustrative detail</div><div class=\"ds-ledger-row\"><span>ROW 01</span><span>parser written<br>evidence: tests pass</span><strong>DONE</strong></div><div class=\"ds-ledger-row\"><span>ROW 02</span><span>storage migration<br>blocked: user decision</span><strong class=\"ds-open\">OPEN</strong></div><div class=\"ds-ledger-stencil\">STOP BLOCKED — 2 OPEN ROWS</div></div>",
+			"css": ".ds-ledger { background: #09110f; border: 1px solid rgba(236,232,221,0.22); border-radius: 2px; color: #ece8dd; font: 0.75rem/1.6 'Azeret Mono', ui-monospace, monospace; } .ds-ledger-head { padding: 10px 14px; border-bottom: 1px solid rgba(236,232,221,0.36); font-weight: 500; } .ds-ledger-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 14px; border-bottom: 1px solid rgba(236,232,221,0.36); } .ds-open { color: #ff5a1f; } .ds-ledger-stencil { margin: 14px; padding: 8px 12px; border: 1px solid #ff5a1f; color: #ff5a1f; font: 600 1.5rem/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }"
+		}
+	],
+	"narrative": {
+		"northStar": "Drafting-Film Cutaway",
+		"overview": "The portfolio is one working engineering drawing on matte pine-black drafting film. Work is dissected in public: an exploded isometric OpenMixer assembly sits at poster scale beside a Keystone mechanism plate, both joined to labels by dashed leaders and numbered tags. The visual world is the engineer's drafting sheet, not a gallery of project cards.\n\nDepth comes from 1px linework, tonal steps in the film ground, title-block framing, registration marks, and dimension lines. There are no shadows, glows, gradients, or faked physical materials. Solid revision orange is reserved for the single Contact action; selected, active, and linked states use orange linework, outlines, or type instead.",
+		"keyCharacteristics": [
+			"Three-ink system: drafting film, ivory linework, revision orange; faint teal grid structure.",
+			"Fixed ivory title block on the right on desktop; compact masthead on small screens.",
+			"Drafting-film sheet with title-block metadata, sheet-index strip, exploded isometric cutaways.",
+			"Condensed display grotesque for headings, technical mono for labels and data, clean sans for body.",
+			"Flat 1px hairlines, square 2px corners, no shadows or glows.",
+			"Motion limited to state color/opacity transitions; reduced-motion disables transitions and smooth scrolling."
+		],
+		"rules": [
+			{
+				"name": "The Single Solid Orange Rule",
+				"body": "Solid revision orange fill is reserved for the primary Contact action (and the mobile bottom-bar Contact cell). Selected modules, active navigation rows, tags, and site buttons use orange outlines, lines, or type instead.",
+				"section": "colors"
+			},
+			{
+				"name": "The Three-Ink Rule",
+				"body": "No fourth hue enters the page; hierarchy comes from ivory value, line weight, and orange position, not new colors.",
+				"section": "colors"
+			},
+			{
+				"name": "The Labeled Number Rule",
+				"body": "Numbers appear only when they carry drawing or sequence information (sheet index, callout IDs, revision marks); decorative numbering is removed.",
+				"section": "typography"
+			},
+			{
+				"name": "The Lines Not Light Rule",
+				"body": "Depth is drawn with linework, tonal steps, and opacity — never shadow, glow, or blur.",
+				"section": "elevation"
+			}
+		],
+		"dos": [
+			"Do keep film, ivory, and revision orange as the only hue families.",
+			"Do use 1px linework, isometric geometry, dashed leaders, numbered tags, and registration marks for visual structure.",
+			"Do reserve solid revision orange for Contact and use orange outlines/lines for active and selected states.",
+			"Do keep mono labels at 11px or larger and maintain 4.5:1 contrast for body text.",
+			"Do state project facts honestly, label illustrative mock data, and qualify unverified platforms.",
+			"Do preserve reduced-motion behavior and keyboard-operable callouts and navigation."
+		],
+		"donts": [
+			"Don't add shadows, glows, gradients, blur, glass effects, or rounded cards.",
+			"Don't add kickers/eyebrows above headings, decorative section numbers, or fake performance metrics.",
+			"Don't use Unicode arrows or emoji as icons; draw SVG icons in a consistent stroke.",
+			"Don't fill selected modules, active nav rows, or site buttons with solid orange.",
+			"Don't let the drafting grid compete with table rules or run through body text.",
+			"Don't ship placeholder metrics such as [X]% or unsourced metadata."
+		]
+	}
+}

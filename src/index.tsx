@@ -1,33 +1,49 @@
 import { hydrate, prerender as ssr } from 'preact-iso';
-import { Brands } from './components/Brands';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
-import { Nav } from './components/Nav';
-import { Work } from './components/Work';
-import { useReveal } from './hooks/useReveal';
+import { ContactSection } from './components/ContactSection';
+import { KeystoneSection } from './components/KeystoneSection';
+import { OpenMixerSection } from './components/OpenMixerSection';
+import { ProcessSection } from './components/ProcessSection';
+import { RangeSection } from './components/RangeSection';
+import { SheetIndex } from './components/SheetIndex';
+import { TitleBlock } from './components/TitleBlock';
+import { sections } from './data/content';
+import { useActiveSection } from './hooks/useActiveSection';
 import './styles.css';
 
+const sectionIds = sections.map((section) => section.id);
+
 export function App() {
-	useReveal();
+	const active = useActiveSection(sectionIds);
+
 	return (
-		<div class="min-h-screen bg-cream text-ink">
-			<Nav />
-			<main>
-				<Hero />
-				<Brands />
-				<Work />
-				<Contact />
-			</main>
-			<Footer />
-		</div>
+		<>
+			<a class="skip-link" href="#main">
+				Skip to content
+			</a>
+			<TitleBlock active={active} />
+			<div class="sheet">
+				<main id="main" tabIndex={-1}>
+					<p class="sr-only">
+						Brandon Cannon — Product Engineer, Las Vegas, NV.
+					</p>
+					<div class="sheet-inner">
+						<OpenMixerSection />
+						<KeystoneSection />
+						<RangeSection />
+						<ProcessSection />
+						<ContactSection />
+					</div>
+				</main>
+				<footer>
+					<p>© 2026 Brandon Cannon · Built with Vite, Preact, Tailwind v4</p>
+				</footer>
+			</div>
+			<SheetIndex active={active} />
+		</>
 	);
 }
 
 if (typeof window !== 'undefined') {
-	// Reveal-hiding CSS is gated on this class; add it only once the bundle that
-	// can un-hide sections is actually running, so a failed load never blanks content.
-	document.documentElement.classList.add('js');
 	hydrate(<App />, document.getElementById('app')!);
 }
 
