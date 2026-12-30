@@ -7,9 +7,7 @@ export default defineConfig({
 		tailwindcss(),
 		preact({
 			prerender: {
-				enabled: true,
-				renderTarget: '#app',
-				previewMiddlewareEnabled: true,
+				enabled: false,
 			},
 		}),
 	],
