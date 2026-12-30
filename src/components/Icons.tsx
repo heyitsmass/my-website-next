@@ -10,20 +10,6 @@ const base = {
 	'aria-hidden': true,
 };
 
-export function BrandMark({ size = 20 }: IconProps) {
-	return (
-		<svg class="brand-mark" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-			<path
-				d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2 4.2 16.8"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-			/>
-			<circle class="brand-dot" cx="12" cy="12" r="2.4" />
-		</svg>
-	);
-}
-
 export function WaveIcon({ size = 20 }: IconProps) {
 	return (
 		<svg width={size} height={size} {...base}>

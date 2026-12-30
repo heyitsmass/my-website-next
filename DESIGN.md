@@ -32,7 +32,7 @@ Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; li
 
 ## Icons
 Hand-drawn 24px viewBox stroke icons at 1.6 weight in `src/components/Icons.tsx`, consistent round caps/joins:
-- Brand mark: 6-spoke asterisk with filled blush centre.
+- Brand mark: official gradient ribbon-M logo from `/home/brandon/branding/SVG/Color/48.svg`, served as `public/images/brand-mark.svg` at 18×22px beside the Fraunces wordmark.
 - OpenMixer features: waveform (Audio engine), layered stems (Stem separation), routed path (Automix), sliders (Decks & controllers).
 - Keystone features: shield-check (Session guards), magnifier-scan (Slop scanner), document rows (Ledger file), octagon gate (Stop hook).
 - External-link diagonal arrow (12–14px) on project links and footer socials; small document icon in the ledger artifact bar.

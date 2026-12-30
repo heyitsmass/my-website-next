@@ -1,12 +1,18 @@
 import { EMAIL, sections } from '../data/content';
-import { BrandMark } from './Icons';
 
 export function Header() {
 	return (
 		<header class="site-header">
 			<div class="container header-inner">
 				<a class="brand" href="/">
-					<BrandMark />
+					<img
+						class="brand-mark"
+						src="/images/brand-mark.svg"
+						alt=""
+						width="18"
+						height="22"
+						aria-hidden="true"
+					/>
 					<span>Brandon Cannon</span>
 				</a>
 				<nav class="site-nav" aria-label="Primary">
