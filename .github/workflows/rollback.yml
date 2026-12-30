@@ -22,30 +22,30 @@ jobs:
           base="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/heyitsmass-dev/deployments"
           if [ -z "${DEPLOYMENT_ID}" ]; then
             curl -sS -f -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" "${base}?env=production&per_page=10" -o /tmp/deployments.json
-            python3 - <<'PY'
-import json
-d = json.load(open('/tmp/deployments.json'))
-print('success:', d.get('success'))
-print('errors:', d.get('errors'))
-for item in d.get('result', []):
-    print(json.dumps({
-        'id': item.get('id'),
-        'short_id': item.get('short_id'),
-        'created_on': item.get('created_on'),
-        'url': item.get('url'),
-        'environment': item.get('environment'),
-        'stage': (item.get('latest_stage') or {}).get('name'),
-        'status': (item.get('latest_stage') or {}).get('status'),
-    }))
-PY
+            python3 -c '
+          import json
+          d = json.load(open("/tmp/deployments.json"))
+          print("success:", d.get("success"))
+          print("errors:", d.get("errors"))
+          for item in d.get("result", []):
+              print(json.dumps({
+                  "id": item.get("id"),
+                  "short_id": item.get("short_id"),
+                  "created_on": item.get("created_on"),
+                  "url": item.get("url"),
+                  "environment": item.get("environment"),
+                  "stage": (item.get("latest_stage") or {}).get("name"),
+                  "status": (item.get("latest_stage") or {}).get("status"),
+              }))
+          '
           else
             curl -sS -f -X POST -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" -H "Content-Type: application/json" --data '{}' "${base}/${DEPLOYMENT_ID}/rollback" -o /tmp/rollback.json
-            python3 - <<'PY'
-import json
-d = json.load(open('/tmp/rollback.json'))
-print('success:', d.get('success'))
-print('errors:', d.get('errors'))
-r = d.get('result') or {}
-print('rolled_back_to:', r.get('id'), r.get('url'), r.get('created_on'))
-PY
+            python3 -c '
+          import json
+          d = json.load(open("/tmp/rollback.json"))
+          print("success:", d.get("success"))
+          print("errors:", d.get("errors"))
+          r = d.get("result") or {}
+          print("rolled_back_to:", r.get("id"), r.get("url"), r.get("created_on"))
+          '
           fi
