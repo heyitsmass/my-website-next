@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       deployment_id:
-        description: Deployment ID to roll back to (leave empty to list)
+        description: Deployment ID to roll back to (leave empty to search deployments)
         required: false
         default: ''
 
@@ -22,10 +22,25 @@ jobs:
           api="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}"
           auth="Authorization: Bearer ${CLOUDFLARE_API_TOKEN}"
           if [ -z "${DEPLOYMENT_ID}" ]; then
-            echo "=== projects ==="
-            curl -sS -f -H "$auth" "${api}/pages/projects?per_page=10" | jq '{success, errors, result: [.result[] | {name, subdomain, domains, production_branch, latest_deployment: .latest_deployment.short_id}]}'
-            echo "=== heyitsmass-dev deployments ==="
-            curl -sS -f -H "$auth" "${api}/pages/projects/heyitsmass-dev/deployments?per_page=10" | jq '{success, errors, result: [.result[] | {id, short_id, created_on, url, environment, branch: .deployment_trigger.metadata.branch, commit: .deployment_trigger.metadata.commit_hash, trigger: .deployment_trigger.type, aliases, status: .latest_stage.status}]}'
+            page=1
+            while [ "$page" -le 20 ]; do
+              curl -sS -f -H "$auth" "${api}/pages/projects/heyitsmass-dev/deployments?env=production&page=${page}&per_page=10" -o /tmp/deployments.json
+              count=$(jq '.result | length' /tmp/deployments.json)
+              if [ "$count" -eq 0 ]; then
+                break
+              fi
+              jq -r '.result[] | [.id, .short_id, .created_on, .url, .environment] | @tsv' /tmp/deployments.json | while IFS=$'\t' read -r id short created url env; do
+                body=$(curl -sS -L -m 15 "$url" || true)
+                if echo "$body" | grep -qiE "under construction|being rebuilt|getting a rebuild|currently under maintenance"; then
+                  match=$(echo "$body" | grep -oiE "under construction|being rebuilt|getting a rebuild|currently under maintenance" | head -1)
+                  echo "MATCH page=${page} short=${short} id=${id} created=${created} url=${url} env=${env} text=${match}"
+                else
+                  title=$(echo "$body" | grep -oE '<title>[^<]+' | head -1 || true)
+                  echo "no page=${page} short=${short} created=${created} url=${url} ${title}"
+                fi
+              done
+              page=$((page + 1))
+            done
           else
             curl -sS -f -X POST -H "$auth" -H "Content-Type: application/json" --data '{}' "${api}/pages/projects/heyitsmass-dev/deployments/${DEPLOYMENT_ID}/rollback" -o /tmp/rollback.json
             jq '{success, errors, rolled_back_to: (.result | {id, url, created_on})}' /tmp/rollback.json
