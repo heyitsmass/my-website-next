@@ -33,9 +33,11 @@ html[data-font='dyslexic'] {
 
 @layer base {
 	html {
+		--header-height: 69px;
 		background: var(--color-bg);
 		color: var(--color-ink);
 		scroll-behavior: smooth;
+		scroll-padding-top: calc(var(--header-height) + 16px);
 		scrollbar-width: thin;
 		scrollbar-color: #3a3344 var(--color-bg);
 	}
@@ -75,7 +77,7 @@ html[data-font='dyslexic'] {
 	h2 {
 		font-family: var(--font-display);
 		font-weight: 500;
-		line-height: 1.04;
+		line-height: 1;
 		letter-spacing: -0.022em;
 		text-wrap: balance;
 	}
@@ -109,7 +111,7 @@ html[data-font='dyslexic'] {
 
 	.container {
 		width: 100%;
-		max-width: 1120px;
+		max-width: 1280px;
 		margin-inline: auto;
 		padding-inline: 20px;
 	}
@@ -125,12 +127,15 @@ html[data-font='dyslexic'] {
 		top: 12px;
 		left: 12px;
 		z-index: 60;
-		padding: 9px 14px;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 16px;
 		border-radius: 8px;
 		background: var(--color-ink);
 		color: var(--color-bg);
 		font-family: var(--font-cta);
-		font-size: 0.78rem;
+		font-size: 1rem;
 		font-weight: 500;
 		letter-spacing: 0.01em;
 		text-decoration: none;
@@ -155,15 +160,18 @@ html[data-font='dyslexic'] {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 20px;
+		flex-wrap: wrap;
+		gap: 8px 20px;
 		min-height: 68px;
 	}
 
 	.brand {
 		display: inline-flex;
 		align-items: center;
-		flex: none;
-		gap: 9px;
+		flex: 0 1 auto;
+		min-width: 0;
+		min-height: 44px;
+		gap: 8px;
 		font-family: var(--font-display);
 		font-size: 1.08rem;
 		font-weight: 600;
@@ -173,7 +181,8 @@ html[data-font='dyslexic'] {
 	}
 
 	.brand span {
-		white-space: nowrap;
+		white-space: normal;
+		overflow-wrap: anywhere;
 	}
 
 	.brand:hover {
@@ -191,11 +200,18 @@ html[data-font='dyslexic'] {
 	.site-nav {
 		display: flex;
 		align-items: center;
-		gap: 24px;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 4px 24px;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.site-nav a {
-		font-size: 0.86rem;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 0.875rem;
 		font-weight: 500;
 		color: var(--color-ink-soft);
 		text-decoration: none;
@@ -207,24 +223,22 @@ html[data-font='dyslexic'] {
 	}
 
 	.site-nav .contact-link {
+		min-height: 44px;
 		font-family: var(--font-cta);
-		font-size: 0.78rem;
+		font-size: 1rem;
 		font-weight: 500;
 		letter-spacing: 0.01em;
 		color: var(--color-blush);
 	}
 
 	.site-nav .contact-link:hover {
-		color: var(--color-accent);
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 4px;
+		color: var(--color-ink);
 	}
 
 	/* Intro */
 
 	.intro {
-		padding-block: clamp(64px, 8vw, 104px) clamp(48px, 6vw, 72px);
+		padding-block: calc(var(--header-height) + 96px) clamp(48px, 6vw, 72px);
 	}
 
 	.intro-grid {
@@ -238,7 +252,7 @@ html[data-font='dyslexic'] {
 	}
 
 	.intro h1 {
-		margin: 0 0 10px;
+		margin: 0 0 32px;
 		font-size: clamp(2.2rem, 4vw, 3.15rem);
 	}
 
@@ -247,7 +261,7 @@ html[data-font='dyslexic'] {
 		align-items: center;
 		gap: 8px;
 		margin: 0;
-		font-size: 0.86rem;
+		font-size: 0.875rem;
 		color: var(--color-ink-muted);
 	}
 
@@ -296,12 +310,13 @@ html[data-font='dyslexic'] {
 		grid-column: 1 / span 3;
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
+		gap: 0;
 	}
 
 	.case-aside h2 {
-		margin: 0;
-		font-size: clamp(2rem, 3.2vw, 2.6rem);
+		margin: 0 0 32px;
+		font-size: clamp(min(2rem, 12vw), 3.2vw, 2.6rem);
+		overflow-wrap: anywhere;
 	}
 
 	.case-aside h2::after {
@@ -309,7 +324,7 @@ html[data-font='dyslexic'] {
 		display: block;
 		width: 30px;
 		height: 2px;
-		margin-top: 14px;
+		margin-top: 12px;
 		border-radius: 2px;
 		background: linear-gradient(
 			90deg,
@@ -322,16 +337,22 @@ html[data-font='dyslexic'] {
 
 	.case-facts {
 		display: grid;
-		gap: 10px;
+		gap: 8px;
 		margin: 0;
 	}
 
 	.case-facts div {
 		display: grid;
-		grid-template-columns: 64px minmax(0, 1fr);
-		gap: 10px;
-		font-size: 0.81rem;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		column-gap: 12px;
+		font-size: 0.875rem;
 		line-height: 1.5;
+	}
+
+	.case-facts dt,
+	.case-facts dd {
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.case-facts dt {
@@ -348,18 +369,22 @@ html[data-font='dyslexic'] {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 8px;
+		gap: 4px;
+		margin-top: 20px;
 	}
 
 	.text-link {
 		display: inline-flex;
 		align-items: center;
+		flex-wrap: wrap;
+		min-height: 44px;
+		max-width: 100%;
 		gap: 6px;
-		padding-bottom: 1px;
+		overflow-wrap: anywhere;
 		border-bottom: 1px solid var(--color-line-strong);
 		color: var(--color-ink);
 		font-family: var(--font-cta);
-		font-size: 0.78rem;
+		font-size: 1rem;
 		font-weight: 500;
 		letter-spacing: 0.005em;
 		text-decoration: none;
@@ -416,7 +441,7 @@ html[data-font='dyslexic'] {
 	}
 
 	.work-plate figcaption {
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 		line-height: 1.5;
 		color: var(--color-ink-muted);
 	}
@@ -439,15 +464,15 @@ html[data-font='dyslexic'] {
 	}
 
 	.feature-list li {
-		padding: 15px 0 17px;
+		padding: 16px 0;
 		border-top: 1px solid var(--color-line);
 	}
 
 	.feature-head {
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		margin-bottom: 7px;
+		gap: 12px;
+		margin-bottom: 8px;
 	}
 
 	.feature-icon {
@@ -488,13 +513,13 @@ html[data-font='dyslexic'] {
 
 	.feature-head h3 {
 		margin: 0;
-		font-size: 0.89rem;
+		font-size: 1rem;
 		letter-spacing: -0.008em;
 	}
 
 	.feature-list p {
 		margin: 0;
-		font-size: 0.88rem;
+		font-size: 0.875rem;
 		line-height: 1.6;
 		color: var(--color-ink-soft);
 	}
@@ -513,10 +538,10 @@ html[data-font='dyslexic'] {
 		align-items: center;
 		justify-content: space-between;
 		gap: 16px;
-		padding: 10px 16px;
+		padding: 12px 16px;
 		border-bottom: 1px solid var(--color-line);
 		font-family: var(--font-mono);
-		font-size: 0.69rem;
+		font-size: 0.875rem;
 		line-height: 1.4;
 		color: var(--color-ink-muted);
 	}
@@ -525,7 +550,14 @@ html[data-font='dyslexic'] {
 		display: inline-flex;
 		align-items: center;
 		gap: 7px;
+		min-width: 0;
+		max-width: 100%;
 		color: var(--color-lilac);
+	}
+
+	.artifact-name span {
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.artifact-name svg {
@@ -548,7 +580,7 @@ html[data-font='dyslexic'] {
 	.artifact-reason {
 		margin: 0;
 		font-family: var(--font-mono);
-		font-size: 0.73rem;
+		font-size: 0.875rem;
 		line-height: 1.68;
 		color: var(--color-ink-soft);
 		overflow-wrap: anywhere;
@@ -578,7 +610,7 @@ html[data-font='dyslexic'] {
 		padding: 8px 0;
 		border-top: 1px solid var(--color-line);
 		font-family: var(--font-mono);
-		font-size: 0.73rem;
+		font-size: 0.875rem;
 		line-height: 1.5;
 		color: var(--color-ink-soft);
 	}
@@ -624,7 +656,7 @@ html[data-font='dyslexic'] {
 		min-width: 0;
 		margin: 0;
 		font-family: var(--font-mono);
-		font-size: 0.73rem;
+		font-size: 0.875rem;
 		line-height: 1.55;
 		color: var(--color-ink);
 		white-space: pre-wrap;
@@ -633,16 +665,17 @@ html[data-font='dyslexic'] {
 
 	.copy-button {
 		flex: none;
-		min-height: 34px;
-		padding: 0 12px;
+		min-height: 44px;
+		padding: 0 16px;
 		border: 1px solid var(--color-line-strong);
 		border-radius: 7px;
 		background: transparent;
 		color: var(--color-ink);
 		font-family: var(--font-cta);
-		font-size: 0.72rem;
+		font-size: 1rem;
 		font-weight: 500;
 		letter-spacing: 0.005em;
+		white-space: nowrap;
 		cursor: pointer;
 		transition:
 			background-color 0.2s,
@@ -655,10 +688,15 @@ html[data-font='dyslexic'] {
 		color: var(--color-lilac);
 	}
 
+	.copy-button:active {
+		background: var(--color-surface-2);
+		color: var(--color-blush);
+	}
+
 	.commands {
 		margin: -8px 0 0;
 		font-family: var(--font-mono);
-		font-size: 0.71rem;
+		font-size: 0.875rem;
 		line-height: 1.7;
 		color: var(--color-ink-muted);
 		overflow-wrap: anywhere;
@@ -669,18 +707,24 @@ html[data-font='dyslexic'] {
 	.font-toggle {
 		display: inline-flex;
 		align-items: center;
+		flex: none;
 		gap: 8px;
-		min-height: 40px;
+		min-height: 44px;
 		padding: 0;
 		border: 0;
 		background: transparent;
 		color: var(--color-ink-soft);
 		font-family: var(--font-cta);
-		font-size: 0.72rem;
+		font-size: 1rem;
 		font-weight: 500;
 		letter-spacing: 0.005em;
+		white-space: nowrap;
 		cursor: pointer;
 		transition: color 0.2s;
+	}
+
+	.font-toggle:active .toggle-thumb {
+		transform: scale(0.9);
 	}
 
 	.font-toggle:hover {
@@ -748,7 +792,7 @@ html[data-font='dyslexic'] {
 
 	.footer-copy {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: 0.875rem;
 		color: var(--color-ink-muted);
 	}
 
@@ -764,9 +808,10 @@ html[data-font='dyslexic'] {
 	.footer-links a {
 		display: inline-flex;
 		align-items: center;
+		min-height: 44px;
 		gap: 4px;
 		font-family: var(--font-cta);
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 500;
 		letter-spacing: 0.005em;
 		color: var(--color-ink-soft);
@@ -789,7 +834,7 @@ html[data-font='dyslexic'] {
 
 	@media (max-width: 900px) {
 		.site-nav {
-			gap: 16px;
+			gap: 4px 16px;
 		}
 
 		.intro-grid,
@@ -809,7 +854,8 @@ html[data-font='dyslexic'] {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
 			align-items: start;
-			gap: 16px 24px;
+			column-gap: 24px;
+			row-gap: 0;
 		}
 
 		.case-aside h2 {
@@ -820,7 +866,8 @@ html[data-font='dyslexic'] {
 			grid-column: 1 / -1;
 			flex-direction: row;
 			flex-wrap: wrap;
-			gap: 16px 22px;
+			gap: 4px 20px;
+			margin-top: 20px;
 		}
 
 		.intro-copy {
@@ -830,11 +877,11 @@ html[data-font='dyslexic'] {
 
 	@media (max-width: 680px) {
 		.header-inner {
-			gap: 12px;
+			gap: 8px 12px;
 		}
 
 		.site-nav {
-			gap: 10px;
+			gap: 4px 10px;
 		}
 
 		html[data-font='dyslexic'] .brand {
@@ -871,7 +918,7 @@ html[data-font='dyslexic'] {
 		.case-aside {
 			display: flex;
 			flex-direction: column;
-			gap: 20px;
+			gap: 0;
 		}
 
 		.feature-list {
@@ -888,18 +935,6 @@ html[data-font='dyslexic'] {
 	@media (max-width: 380px) {
 		.toggle-text-short {
 			display: none;
-		}
-	}
-
-	@media (max-width: 340px) {
-		.brand {
-			flex: 0 1 auto;
-			min-width: 0;
-		}
-
-		.brand span {
-			white-space: normal;
-			overflow-wrap: anywhere;
 		}
 	}
 

@@ -97,7 +97,7 @@ export function KeystoneSection() {
 							<div class="artifact-bar">
 								<span class="artifact-name">
 									<LedgerIcon size={14} />
-									.keystone/ledger.md
+									<span>.keystone/ledger.md</span>
 								</span>
 								<span class="artifact-meta">
 									actual gate output · sample ledger

@@ -1,10 +1,26 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { EMAIL, sections } from '../data/content';
 
 const FONT_STORAGE_KEY = 'font-preference';
 
 export function Header() {
 	const [dyslexic, setDyslexic] = useState(false);
+	const headerRef = useRef<HTMLElement>(null);
+
+	useEffect(() => {
+		const header = headerRef.current;
+		if (!header) return;
+		const syncHeight = () => {
+			document.documentElement.style.setProperty(
+				'--header-height',
+				`${header.getBoundingClientRect().height}px`,
+			);
+		};
+		syncHeight();
+		const observer = new ResizeObserver(syncHeight);
+		observer.observe(header);
+		return () => observer.disconnect();
+	}, []);
 
 	useEffect(() => {
 		let stored: string | null = null;
@@ -42,7 +58,7 @@ export function Header() {
 	};
 
 	return (
-		<header class="site-header">
+		<header ref={headerRef} class="site-header">
 			<div class="container header-inner">
 				<a class="brand" href="/">
 					<img

@@ -14,14 +14,15 @@ A restrained, content-first portfolio on plum-charcoal: warm off-white text, an 
 Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; lilac 9.1:1; matte purple 5.8:1; muted on surface 5.2:1.
 
 ## Typography
-- **Display / headings:** **Fraunces** variable (400–600, self-hosted `/fonts/fraunces-*.woff2`) at weight 500 for h1/h2, tracking -0.022em, line-height 1.04; brand wordmark Fraunces 600. Semantic ASCII h1/h2 in DOM.
-- **Body / controls / feature titles:** **Instrument Sans** variable (400–700, self-hosted `/fonts/instrument-sans-*.woff2`). Intro statement `clamp(1.16rem, 1.7vw, 1.4rem)`; body 16px/1.6–1.68; feature titles 600.
+- **Display / headings:** **Fraunces** variable (400 to 600, self-hosted `/fonts/fraunces-*.woff2`) at weight 500 for h1/h2, tracking -0.022em, line-height 1 with 32px bottom margin; brand wordmark Fraunces 600. Feature h3 is 16px minimum; semantic ASCII h1/h2 in DOM.
+- **Body / controls / feature titles:** **Instrument Sans** variable (400 to 700, self-hosted `/fonts/instrument-sans-*.woff2`). Type floors: primary copy and button labels 16px minimum; support text, captions, metadata, nav and footer links 14px minimum. Intro statement `clamp(1.16rem, 1.7vw, 1.4rem)`; feature titles 16px/600; feature descriptions 14px.
 - **CTA and code/data:** **Azeret Mono** 400–500 for calls to action (Contact link, project text links, Copy button, footer links) and for code/data (install command, `/keystone` command list, ledger gate artifact). The font size stays at 11.5px or above; CTA links use 500 weight with slight tracking.
 
 ## Spacing & Layout
-- Container max-width 1120px; 20px gutters mobile, 40px from 768px.
-- Sticky 68px header; intro padding `clamp(64px, 8vw, 104px)` top and `clamp(48px, 6vw, 72px)` bottom.
-- 12-column grid with 32px column gaps. Intro: title columns 1–4, statement columns 6–12. Case: aside columns 1–3, main columns 5–12. At ≤900px both collapse to one column with 24px row gap (zero column gap on mobile avoids overflow).
+- Container max-width 1280px; 20px gutters mobile, 40px from 768px.
+- Sticky 68px header (69px painted). Header measures itself with ResizeObserver into `--header-height`; intro padding-top is `var(--header-height) + 96px`; `html` scroll-padding-top is `var(--header-height) + 16px`.
+- 12-column grid with 32px column gaps. Intro: title columns 1–4, statement columns 6–12. Case: aside columns 1–3, main columns 5–12. At ≤900px both collapse to one column with 24px row gap and zero column gap on mobile.
+- Display headings (`h1`, `h2`) use line-height 1 and 32px bottom margin. All interactive targets are at least 44px high; spacing between adjacent targets is at least 8px. Reflow verified at 320–1440px at 100% and 200% text size with no horizontal overflow.
 - Media frame and artifact panel: 12px radius, one 1px hairline border, no shadow. Install row: 10px radius. Copy button: 7px radius. Feature icon chips: 30px squares at 9px radius. No pills.
 - Elevation is a single hairline border; no shadows, glows, or blur.
 
