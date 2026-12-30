@@ -16,7 +16,7 @@ Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; li
 ## Typography
 - **Display / headings:** **Fraunces** variable (400–600, self-hosted `/fonts/fraunces-*.woff2`) at weight 500 for h1/h2, tracking -0.022em, line-height 1.04; brand wordmark Fraunces 600. Semantic ASCII h1/h2 in DOM.
 - **Body / controls / feature titles:** **Instrument Sans** variable (400–700, self-hosted `/fonts/instrument-sans-*.woff2`). Intro statement `clamp(1.16rem, 1.7vw, 1.4rem)`; body 16px/1.6–1.68; feature titles 600.
-- **Code and data only:** **Azeret Mono** 400–500 for install command, `/keystone` command list, and ledger gate artifact. Never used for navigation or labels.
+- **CTA and code/data:** **Azeret Mono** 400–500 for calls to action (Contact link, project text links, Copy button, footer links) and for code/data (install command, `/keystone` command list, ledger gate artifact). The font size stays at 11.5px or above; CTA links use 500 weight with slight tracking.
 
 ## Spacing & Layout
 - Container max-width 1120px; 20px gutters mobile, 40px from 768px.
@@ -44,6 +44,11 @@ Icons are decorative (`aria-hidden`) beside text labels and never replace labels
 - **Case section:** hairline top rule; left aside with Fraunces h2 + short purple→lilac→blush rule, definition-list facts, underlined text links with lilac arrows; right main column with artifact plate, lead paragraph, 2-column hairline-topped feature list with 30px accent icon chips.
 - **Install row:** hairline surface row with monospace command and modest Copy button (hover lilac border/text), live Copied/failed status.
 - **Footer:** hairline top; copyright left; social links with lilac/blush arrow icons.
+
+## Three-Font Roles
+- **Headings:** Fraunces (brand wordmark, h1, h2).
+- **Subheadings / paragraphs:** Instrument Sans (intro copy, case leads, feature titles and details, facts, captions, nav links).
+- **CTA / code:** Azeret Mono (Contact link, project text links, Copy button, footer links, install command, command list, ledger artifact).
 
 ## Motion
 - Quiet 0.2s transitions: link/icon color and arrow nudge (1px diagonal), copy button border/color, brand opacity, skip link. No image zoom, glow animations, scroll effects, or entrance animations. `prefers-reduced-motion` disables smooth scroll and transitions.

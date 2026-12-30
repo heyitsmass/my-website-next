@@ -20,6 +20,7 @@
 
 	--font-display: 'Fraunces', Georgia, serif;
 	--font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-cta: 'Azeret Mono', ui-monospace, monospace;
 	--font-mono: 'Azeret Mono', ui-monospace, monospace;
 }
 
@@ -107,8 +108,10 @@
 		border-radius: 8px;
 		background: var(--color-ink);
 		color: var(--color-bg);
-		font-size: 0.82rem;
+		font-family: var(--font-cta);
+		font-size: 0.78rem;
 		font-weight: 500;
+		letter-spacing: 0.01em;
 		text-decoration: none;
 		transform: translateY(-200%);
 	}
@@ -178,6 +181,10 @@
 	}
 
 	.site-nav .contact-link {
+		font-family: var(--font-cta);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
 		color: var(--color-blush);
 	}
 
@@ -325,8 +332,10 @@
 		padding-bottom: 1px;
 		border-bottom: 1px solid var(--color-line-strong);
 		color: var(--color-ink);
-		font-size: 0.86rem;
+		font-family: var(--font-cta);
+		font-size: 0.78rem;
 		font-weight: 500;
+		letter-spacing: 0.005em;
 		text-decoration: none;
 		transition:
 			border-color 0.2s,
@@ -604,9 +613,10 @@
 		border-radius: 7px;
 		background: transparent;
 		color: var(--color-ink);
-		font-family: var(--font-sans);
-		font-size: 0.76rem;
+		font-family: var(--font-cta);
+		font-size: 0.72rem;
 		font-weight: 500;
+		letter-spacing: 0.005em;
 		cursor: pointer;
 		transition:
 			background-color 0.2s,
@@ -662,7 +672,10 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 4px;
-		font-size: 0.8rem;
+		font-family: var(--font-cta);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.005em;
 		color: var(--color-ink-soft);
 		text-decoration: none;
 		transition: color 0.2s;

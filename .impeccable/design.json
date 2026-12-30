@@ -79,8 +79,8 @@
 				"purpose": "Role/location, facts, captions and artifact labels in muted Ink."
 			},
 			"code": {
-				"displayName": "Code / Data (Azeret Mono)",
-				"purpose": "Install command, /keystone command list and Keystone ledger gate artifact only."
+				"displayName": "CTA / Code (Azeret Mono)",
+				"purpose": "Calls to action (Contact, project links, Copy button, footer links) plus install command, /keystone command list and Keystone ledger gate artifact."
 			}
 		},
 		"shadows": [],
