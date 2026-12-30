@@ -18,7 +18,7 @@ Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; li
 ## Typography
 - **Display / headings:** **Fraunces** variable (400 to 600, self-hosted `/fonts/fraunces-*.woff2`) at weight 500 for h1/h2, tracking -0.022em, line-height 1 with 32px bottom margin; brand wordmark Fraunces 600. Feature h3 is 16px minimum; semantic ASCII h1/h2 in DOM.
 - **Body / controls / feature titles:** **Instrument Sans** variable (400 to 700, self-hosted `/fonts/instrument-sans-*.woff2`). Type floors: primary copy and button labels 16px minimum; support text, captions, metadata, nav and footer links 14px minimum. Intro statement `clamp(1.16rem, 1.7vw, 1.4rem)`; feature titles 16px/600; feature descriptions 14px.
-- **CTA and code/data:** **Azeret Mono** 400 to 500 for calls to action (Contact link, project text links, Copy button, footer links) and for code/data (install command, `/keystone` command list, ledger gate artifact). Calls to action use 16px at 500 weight with slight tracking; support and artifact data use 14px minimum.
+- **CTA and code/data:** **Azeret Mono** 400 to 500 for calls to action (Contact link, project text links, Copy button, footer links) and for code/data (install command, `/keystone` command list, ledger gate artifact). Calls to action use 16px at 500 weight with slight tracking in content; header controls (toggle and Contact) match the nav scale at 14px while keeping 44px hit areas; support and artifact data use 14px minimum.
 
 ## Spacing & Layout
 
