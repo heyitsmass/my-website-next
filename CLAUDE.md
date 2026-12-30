@@ -60,6 +60,8 @@ re-run manually via `gh workflow run deploy.yml` or `workflow_dispatch`.
 
 ## Style
 
+- Never use em-dashes in copy or docs; use commas, semicolons, colons, or new sentences.
+
 Prettier is configured: tabs (width 4), single quotes, semicolons, print width 100.
 
 ## Design docs

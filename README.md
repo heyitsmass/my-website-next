@@ -1,6 +1,6 @@
 # heyitsmass.dev
 
-Personal portfolio — a single prerendered page built with [Preact](https://preactjs.com),
+Personal portfolio, a single prerendered page built with [Preact](https://preactjs.com),
 [Vite](https://vite.dev), and [Tailwind CSS v4](https://tailwindcss.com), managed with
 [bun](https://bun.sh). Deployed on Cloudflare Pages.
 

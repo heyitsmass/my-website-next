@@ -51,7 +51,7 @@ export function OpenMixerSection() {
 							/>
 						</div>
 						<figcaption>
-							OpenMixer interface — screenshot from the project repository.
+							OpenMixer interface, screenshot from the project repository.
 						</figcaption>
 					</figure>
 

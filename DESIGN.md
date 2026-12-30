@@ -2,14 +2,14 @@
 
 ## Overview
 North Star: **"Dark Editorial Workbench"**
-A restrained, content-first portfolio on plum-charcoal: warm off-white text, an expressive **Fraunces** serif for display headings, Instrument Sans for body/UI, and a 12-column asymmetric editorial grid. Real product artifacts lead — an actual OpenMixer interface screenshot from the repository and the real Keystone ledger gate output on a sample ledger. Matte purple, lilac and blush accents add warmth through hand-drawn line icons, feature icon chips, a short heading rule, links and hovers, toned down so the page stays quiet. No AI concept renders, pill clusters, glow, oversized hero, or drafting-sheet technical chrome.
+A restrained, content-first portfolio on plum-charcoal: warm off-white text, an expressive **Fraunces** serif for display headings, Instrument Sans for body/UI, and a 12-column asymmetric editorial grid. Real product artifacts lead, an actual OpenMixer interface screenshot from the repository and the real Keystone ledger gate output on a sample ledger. Matte purple, lilac and blush accents add warmth through hand-drawn line icons, feature icon chips, a short heading rule, links and hovers, toned down so the page stays quiet. No AI concept renders, pill clusters, glow, oversized hero, or drafting-sheet technical chrome.
 
 ## Color
-- **Canvas** (`bg`): `#131114` — plum-charcoal page ground and sticky header.
-- **Surface** (`surface`, `surface-2`): `#1a171d`, `#231e29` — media frame backing, artifact panel, install row, hover fills.
-- **Ink** (`ink`, `ink-soft`, `ink-muted`): `#f0ebe8`, `#b6acb3`, `#938890` — headings/emphasis, body copy, captions and metadata.
-- **Hairline** (`line`, `line-strong`): `rgb(240 235 232 / 0.1)` and `0.24` — borders, dividers, underlines.
-- **Matte accent trio:** purple `#9a86b3`, lilac `#bfaed2`, blush `#d7abb5` — quiet accents only: Contact link (blush), heading accent rule (purple → lilac → blush), feature icon chips (rotating trio), text-link and footer icons (lilac/blush hover), open ledger status (lilac), selection and focus outline (lilac), brand mark (lilac with blush dot).
+- **Canvas** (`bg`): `#131114`, plum-charcoal page ground and sticky header.
+- **Surface** (`surface`, `surface-2`): `#1a171d`, `#231e29`, media frame backing, artifact panel, install row, hover fills.
+- **Ink** (`ink`, `ink-soft`, `ink-muted`): `#f0ebe8`, `#b6acb3`, `#938890`, headings/emphasis, body copy, captions and metadata.
+- **Hairline** (`line`, `line-strong`): `rgb(240 235 232 / 0.1)` and `0.24`, borders, dividers, underlines.
+- **Matte accent trio:** purple `#9a86b3`, lilac `#bfaed2`, blush `#d7abb5`, quiet accents only: Contact link (blush), heading accent rule (purple → lilac → blush), feature icon chips (rotating trio), text-link and footer icons (lilac/blush hover), open ledger status (lilac), selection and focus outline (lilac), brand mark (lilac with blush dot).
 
 Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; lilac 9.1:1; matte purple 5.8:1; muted on surface 5.2:1.
 
@@ -26,7 +26,7 @@ Contrast: ink on canvas 15.9:1; soft ink 8.5:1; muted ink 5.5:1; blush 9.3:1; li
 - Elevation is a single hairline border; no shadows, glows, or blur.
 
 ## Artifacts (Real Evidence Only)
-- **OpenMixer screenshot:** `public/images/work/openmixer.png` — real interface capture from the OpenMixer repository (`openmixer-web/src/assets/main-view.png`, 1600×960), 5:3 frame with descriptive alt and source caption.
+- **OpenMixer screenshot:** `public/images/work/openmixer.png`, real interface capture from the OpenMixer repository (`openmixer-web/src/assets/main-view.png`, 1600×960), 5:3 frame with descriptive alt and source caption.
 - **Keystone ledger artifact:** HTML/monospace panel showing the real `ledger_gate.py --check` reason string on a sample three-row ledger with `.keystone/ledger.md`, sample rows, command, and source caption.
 - No generated imagery ships on the page.
 
@@ -40,7 +40,7 @@ Icons are decorative (`aria-hidden`) beside text labels and never replace labels
 
 ## Components
 - **Header:** Fraunces wordmark with lilac/blush mark; OpenMixer and Keystone nav links hover lilac; Contact is the blush accent link (`mailto:contact@heyitsmass.dev`). Section links hide below 680px.
-- **Intro:** asymmetry 4/7 — Fraunces h1, role line with lilac dot, Instrument Sans statement.
+- **Intro:** asymmetry 4/7, Fraunces h1, role line with lilac dot, Instrument Sans statement.
 - **Case section:** hairline top rule; left aside with Fraunces h2 + short purple→lilac→blush rule, definition-list facts, underlined text links with lilac arrows; right main column with artifact plate, lead paragraph, 2-column hairline-topped feature list with 30px accent icon chips.
 - **Install row:** hairline surface row with monospace command and modest Copy button (hover lilac border/text), live Copied/failed status.
 - **Footer:** hairline top; copyright left; social links with lilac/blush arrow icons.
