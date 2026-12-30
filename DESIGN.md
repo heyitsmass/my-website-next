@@ -179,6 +179,11 @@ Near-square corners: 2px radius on buttons, callout buttons, install boxes, and 
 - **State:** Inactive is film ground with `line` border; selected (`aria-pressed="true"`) is film-lift ground with revision-orange border and text, never a solid orange fill.
 - **Behavior:** Click or keyboard focus updates the active cutaway layer and swaps the detail panel (`aria-live="polite"`). Numbered tags in the SVG cutaway are focusable `role="button"` controls that select the same layer.
 
+### Cutaway Material Plates
+- **OpenMixer plate:** Generated macro still of a matte black four-jog-wheel DJ deck control surface (`public/images/plates/openmixer.png`, nano-banana-3, 1248×832, prompt embedded in PNG metadata). Sits behind the SVG cutaway at 48% opacity with `mix-blend-mode: screen`, scaled slightly and feathered top/bottom by a linear mask.
+- **Keystone plate:** Generated macro still of a brass/steel ratchet gate and index-ledger stack (`public/images/plates/keystone.png`, flux-3-1-image, 1248×832, prompt embedded). Sits inside the cutaway's bordered stage at 40% opacity with screen blend and left/right edge feathering.
+- **Behavior:** Decorative only (`alt=""`, `aria-hidden="true"`, pointer-events none); images drift slowly (`plate-drift`, 18–22s alternate) behind the drawings, never compete with linework, and freeze under reduced motion. Keystone plate is lazy-loaded.
+
 ### Cutaways (Signature Component)
 - **OpenMixer:** Four exploded isometric plates — decks/controllers, automix planner, stems, engine — with six named engine-stage blocks, dashed leaders, and numbered tags 01–04. Inactive geometry dims; tags stay legible.
 - **Keystone:** One isometric base plate with four linked stations — guards, scanner, ledger, stop hook — numbered 01–04 in the same leader and tag system, with the ledger rows retained as a labelled illustrative detail beneath.

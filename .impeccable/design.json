@@ -116,6 +116,11 @@
 				"purpose": "Station pulse, Stop gate release and travelling loop trace when the drawing enters view."
 			},
 			{
+				"name": "plate-drift",
+				"value": "22s ease-in-out infinite alternate (18s in Keystone)",
+				"purpose": "Slow drift and scale on decorative generated material plates behind the cutaways."
+			},
+			{
 				"name": "detail-in",
 				"value": "0.24s cubic-bezier(0.16, 1, 0.3, 1)",
 				"purpose": "Callout detail swap fade-up."

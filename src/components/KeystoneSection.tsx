@@ -105,7 +105,19 @@ export function KeystoneSection() {
 				</div>
 
 				<figure ref={figureRef} class="mock keystone-figure">
-					<KeystoneCutaway />
+					<div class="plate-stage plate-stage--keystone">
+						<img
+							class="figure-plate"
+							src="/images/plates/keystone.png"
+							alt=""
+							width="1248"
+							height="832"
+							aria-hidden="true"
+							loading="lazy"
+							decoding="async"
+						/>
+						<KeystoneCutaway />
+					</div>
 					<div class="schedule-box">
 						<p class="box-head">.keystone/ledger.md — illustrative detail</p>
 						<ul>

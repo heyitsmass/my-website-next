@@ -38,7 +38,19 @@ export function OpenMixerSection() {
 				</div>
 
 				<figure class="hero-figure">
-					<Cutaway active={active} onSelect={setActive} />
+					<div class="plate-stage">
+						<img
+							class="figure-plate"
+							src="/images/plates/openmixer.png"
+							alt=""
+							width="1248"
+							height="832"
+							aria-hidden="true"
+							decoding="async"
+							fetchpriority="low"
+						/>
+						<Cutaway active={active} onSelect={setActive} />
+					</div>
 				</figure>
 
 				<div class="hero-callouts">
