@@ -137,7 +137,7 @@
 			"kind": "card",
 			"refersTo": "work-plate",
 			"description": "12px hairline media/artifact frame with visible source caption.",
-			"html": "<figure class=\"work-plate\"><div class=\"media-frame\"><img src=\"/images/work/openmixer.png\" alt=\"OpenMixer app interface\" width=\"1600\" height=\"960\"></div><figcaption>OpenMixer interface — screenshot from the project repository.</figcaption></figure>",
+			"html": "<figure class=\"work-plate\"><div class=\"media-frame\"><img src=\"/images/work/openmixer.png\" alt=\"OpenMixer app interface\" width=\"1600\" height=\"960\"></div><figcaption>OpenMixer interface, screenshot from the project repository.</figcaption></figure>",
 			"css": ".media-frame { overflow: hidden; border: 1px solid rgb(240 235 232 / 0.1); border-radius: 12px; background: #1a171d; } .media-frame img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }"
 		},
 		{
@@ -159,7 +159,7 @@
 	],
 	"narrative": {
 		"northStar": "Dark Editorial Workbench",
-		"overview": "A restrained, content-first portfolio on plum-charcoal: warm off-white text, Fraunces display serif, Instrument Sans body/UI, and a 12-column asymmetric editorial grid. Real product artifacts lead — an actual OpenMixer interface screenshot and the real Keystone ledger gate output on a sample ledger. Matte purple, lilac and blush accents add warmth through hand-drawn line icons, feature icon chips, a short heading rule, links and hovers, toned down to stay quiet. No AI concept renders, pill clusters, glow, oversized hero, or drafting sheet chrome.",
+		"overview": "A restrained, content-first portfolio on plum-charcoal: warm off-white text, Fraunces display serif, Instrument Sans body/UI, and a 12-column asymmetric editorial grid. Real product artifacts lead, an actual OpenMixer interface screenshot and the real Keystone ledger gate output on a sample ledger. Matte purple, lilac and blush accents add warmth through hand-drawn line icons, feature icon chips, a short heading rule, links and hovers, toned down to stay quiet. No AI concept renders, pill clusters, glow, oversized hero, or drafting sheet chrome.",
 		"keyCharacteristics": [
 			"Plum-charcoal canvas with warm blush off-white ink and a toned matte purple/lilac/blush accent trio.",
 			"Fraunces display serif for brand/h1/h2; Instrument Sans for body/controls; Azeret Mono only for code and ledger data.",
