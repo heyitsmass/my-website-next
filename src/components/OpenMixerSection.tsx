@@ -1,4 +1,7 @@
 import { callouts } from '../data/content';
+import { ArrowUpRight, AutomixIcon, DecksIcon, StemsIcon, WaveIcon } from './Icons';
+
+const featureIcons = [WaveIcon, StemsIcon, AutomixIcon, DecksIcon];
 
 export function OpenMixerSection() {
 	return (
@@ -23,12 +26,14 @@ export function OpenMixerSection() {
 					<div class="case-links">
 						<a class="text-link" href="https://openmixer.dev">
 							openmixer.dev
+							<ArrowUpRight size={12} />
 						</a>
 						<a
 							class="text-link"
 							href="https://github.com/massive-development/openmixer"
 						>
 							View source
+							<ArrowUpRight size={12} />
 						</a>
 					</div>
 				</aside>
@@ -57,12 +62,20 @@ export function OpenMixerSection() {
 					</p>
 
 					<ul class="feature-list">
-						{callouts.map((callout) => (
-							<li key={callout.id}>
-								<h3>{callout.title}</h3>
-								<p>{callout.detail}</p>
-							</li>
-						))}
+						{callouts.map((callout, index) => {
+							const Icon = featureIcons[index] ?? WaveIcon;
+							return (
+								<li key={callout.id}>
+									<div class="feature-head">
+										<span class="feature-icon" aria-hidden="true">
+											<Icon />
+										</span>
+										<h3>{callout.title}</h3>
+									</div>
+									<p>{callout.detail}</p>
+								</li>
+							);
+						})}
 					</ul>
 				</div>
 			</div>

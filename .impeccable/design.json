@@ -1,74 +1,86 @@
 {
 	"schemaVersion": 2,
-	"generatedAt": "2026-12-30T18:30:00.000Z",
+	"generatedAt": "2026-12-30T18:40:00.000Z",
 	"title": "Design System: Brandon Cannon Portfolio",
 	"extensions": {
 		"colorMeta": {
 			"bg": {
 				"role": "neutral",
-				"displayName": "Charcoal Canvas",
-				"canonical": "#121211",
-				"tonalRamp": ["#050505", "#0a0a0a", "#121211", "#1c1c1b", "#2a2a28", "#3f3e3b", "#6d6b66", "#c2c0b9"]
+				"displayName": "Plum Charcoal Canvas",
+				"canonical": "#131114",
+				"tonalRamp": ["#050405", "#0a080c", "#131114", "#1d1a20", "#2b2630", "#403a46", "#6c6572", "#c3bdc7"]
 			},
 			"surface": {
 				"role": "neutral",
-				"displayName": "Panel Charcoal",
-				"canonical": "#181817",
-				"tonalRamp": ["#060606", "#0d0d0c", "#181817", "#232322", "#32312f", "#484744", "#75736e", "#c7c5be"]
+				"displayName": "Panel Plum",
+				"canonical": "#1a171d",
+				"tonalRamp": ["#060506", "#0d0b0f", "#1a171d", "#252129", "#342f38", "#4a444f", "#77717c", "#c8c3cb"]
 			},
 			"surface-2": {
 				"role": "neutral",
-				"displayName": "Hover Surface",
-				"canonical": "#1f1e1c",
-				"tonalRamp": ["#080807", "#10100f", "#1f1e1c", "#2a2927", "#393835", "#504e4a", "#7d7b75", "#ceccc5"]
+				"displayName": "Hover Plum",
+				"canonical": "#231e29",
+				"tonalRamp": ["#08070a", "#110e14", "#231e29", "#2f2836", "#3e3646", "#56505f", "#837c8a", "#d0cbd4"]
 			},
 			"ink": {
 				"role": "neutral",
-				"displayName": "Warm Off-White",
-				"canonical": "#ece9e1",
-				"tonalRamp": ["#151412", "#2c2b27", "#4a4842", "#6a675f", "#8e8a80", "#b6b2a8", "#ece9e1", "#fbfaf6"]
+				"displayName": "Blush Off-White",
+				"canonical": "#f0ebe8",
+				"tonalRamp": ["#161413", "#2d2927", "#4c4642", "#6c645f", "#918883", "#b9b0ab", "#f0ebe8", "#fdfbf9"]
 			},
 			"ink-soft": {
 				"role": "neutral",
 				"displayName": "Soft Ink",
-				"canonical": "#aaa69d",
-				"tonalRamp": ["#121110", "#22211e", "#393835", "#52504b", "#716e67", "#8f8b82", "#aaa69d", "#d6d3ca"]
+				"canonical": "#b6acb3",
+				"tonalRamp": ["#131012", "#242024", "#3c353c", "#574d57", "#766b74", "#938890", "#b6acb3", "#ddd5da"]
 			},
 			"ink-muted": {
 				"role": "neutral",
 				"displayName": "Muted Ink",
-				"canonical": "#8d8980",
-				"tonalRamp": ["#111110", "#1f1e1c", "#32312e", "#494743", "#646159", "#7f7c74", "#8d8980", "#b7b4ab"]
+				"canonical": "#938890",
+				"tonalRamp": ["#121012", "#201c20", "#343034", "#4c454c", "#686068", "#848088", "#938890", "#bbb3b8"]
 			},
 			"line": {
 				"role": "neutral",
 				"displayName": "Hairline",
-				"canonical": "rgba(236, 233, 225, 0.1)",
-				"tonalRamp": ["rgba(236, 233, 225, 0.04)", "rgba(236, 233, 225, 0.1)", "rgba(236, 233, 225, 0.24)", "rgba(236, 233, 225, 0.36)", "rgba(236, 233, 225, 0.52)", "rgba(236, 233, 225, 0.7)", "rgba(236, 233, 225, 0.86)", "#ece9e1"]
+				"canonical": "rgba(240, 235, 232, 0.1)",
+				"tonalRamp": ["rgba(240, 235, 232, 0.04)", "rgba(240, 235, 232, 0.1)", "rgba(240, 235, 232, 0.24)", "rgba(240, 235, 232, 0.36)", "rgba(240, 235, 232, 0.52)", "rgba(240, 235, 232, 0.7)", "rgba(240, 235, 232, 0.86)", "#f0ebe8"]
 			},
-			"accent": {
+			"purple": {
+				"role": "secondary",
+				"displayName": "Matte Purple",
+				"canonical": "#9a86b3",
+				"tonalRamp": ["#1b1424", "#2f223d", "#46345a", "#624d78", "#7d6a94", "#9a86b3", "#b8a8ca", "#e3d9ea"]
+			},
+			"lilac": {
+				"role": "secondary",
+				"displayName": "Toned Lilac",
+				"canonical": "#bfaed2",
+				"tonalRamp": ["#1e1827", "#332a43", "#4c3f61", "#68587f", "#8d7ea5", "#bfaed2", "#d2c4e2", "#f0eaf5"]
+			},
+			"blush": {
 				"role": "primary",
-				"displayName": "Quiet Orange",
-				"canonical": "#ff5a1f",
-				"tonalRamp": ["#2a0c04", "#561707", "#81230c", "#ad3011", "#d94117", "#ff5a1f", "#ff8a62", "#ffc4ae"]
+				"displayName": "Toned Blush",
+				"canonical": "#d7abb5",
+				"tonalRamp": ["#2a1a1f", "#4a2c36", "#6e4450", "#94606d", "#b4828e", "#d7abb5", "#e6c6cd", "#f9eef1"]
 			}
 		},
 		"typographyMeta": {
 			"display": {
-				"displayName": "Display",
-				"purpose": "Modest editorial h1/h2 in Instrument Sans 600, tracking -0.025 to -0.032em."
+				"displayName": "Display (Fraunces)",
+				"purpose": "Brand wordmark, h1, h2; Fraunces variable 500–600 with editorial softness."
 			},
 			"body": {
-				"displayName": "Body",
-				"purpose": "Intro statement, case leads, feature text, links and controls in Instrument Sans 400–600."
+				"displayName": "Body (Instrument Sans)",
+				"purpose": "Intro statement, case leads, feature titles/text, links and controls."
 			},
 			"meta": {
 				"displayName": "Meta",
-				"purpose": "Roles, facts, captions and status in muted Ink, Instrument Sans."
+				"purpose": "Role/location, facts, captions and artifact labels in muted Ink."
 			},
 			"code": {
-				"displayName": "Code / Data",
-				"purpose": "Install command, /keystone command list and the Keystone ledger gate artifact only."
+				"displayName": "Code / Data (Azeret Mono)",
+				"purpose": "Install command, /keystone command list and Keystone ledger gate artifact only."
 			}
 		},
 		"shadows": [],
@@ -76,7 +88,12 @@
 			{
 				"name": "state-fade",
 				"value": "color 0.2s, border-color 0.2s, background-color 0.2s, opacity 0.2s",
-				"purpose": "Quiet hover feedback on links, copy button, skip link and footer links."
+				"purpose": "Quiet hover feedback on links, icons, copy button, skip link and footer links."
+			},
+			{
+				"name": "link-icon-nudge",
+				"value": "transform 0.2s translate(1px, -1px), color 0.2s",
+				"purpose": "Small external-link arrow shifts and shifts from lilac to blush on hover."
 			},
 			{
 				"name": "reduced-motion",
@@ -92,80 +109,80 @@
 	},
 	"components": [
 		{
+			"name": "Brand Mark",
+			"kind": "icon",
+			"refersTo": "brand-mark",
+			"description": "6-spoke asterisk in Fraunces-weight 1.5 strokes, lilac with a filled blush centre.",
+			"html": "<a class=\"brand\" href=\"/\"><svg class=\"brand-mark\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><path d=\"M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2 4.2 16.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle class=\"brand-dot\" cx=\"12\" cy=\"12\" r=\"2.4\"/></svg><span>Brandon Cannon</span></a>",
+			"css": ".brand { display: inline-flex; align-items: center; gap: 9px; font: 600 1.08rem 'Fraunces', serif; } .brand-mark { color: #bfaed2; } .brand-dot { fill: #d7abb5; }"
+		},
+		{
 			"name": "Contact Link",
 			"kind": "link",
 			"refersTo": "contact-link",
-			"description": "The only orange accent on the page; plain text link in the header.",
+			"description": "Quiet blush text link in the header; the only primary colour accent text.",
 			"html": "<a class=\"contact-link\" href=\"mailto:contact@heyitsmass.dev\">Contact</a>",
-			"css": ".site-nav .contact-link { color: #ff5a1f; font: 500 0.86rem 'Instrument Sans', sans-serif; text-decoration: none; } .site-nav .contact-link:hover { text-decoration: underline; text-underline-offset: 4px; }"
+			"css": ".site-nav .contact-link { color: #d7abb5; font: 500 0.86rem 'Instrument Sans', sans-serif; text-decoration: none; } .site-nav .contact-link:hover { text-decoration: underline; text-underline-offset: 4px; }"
 		},
 		{
 			"name": "Text Link",
 			"kind": "link",
 			"refersTo": "text-link",
-			"description": "Underlined editorial link used for project destinations.",
-			"html": "<a class=\"text-link\" href=\"https://openmixer.dev\">openmixer.dev</a>",
-			"css": ".text-link { color: #ece9e1; font: 500 0.86rem 'Instrument Sans', sans-serif; text-decoration: none; border-bottom: 1px solid rgb(236 233 225 / 0.24); padding-bottom: 1px; }"
+			"description": "Underlined link with 12px diagonal arrow; paper neutral, lilac hover, blush icon hover.",
+			"html": "<a class=\"text-link\" href=\"https://openmixer.dev\">openmixer.dev <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M8 5h11v11\"/></svg></a>",
+			"css": ".text-link { display: inline-flex; align-items: center; gap: 6px; color: #f0ebe8; font: 500 0.86rem 'Instrument Sans', sans-serif; text-decoration: none; border-bottom: 1px solid rgb(240 235 232 / 0.24); } .text-link svg { color: #bfaed2; } .text-link:hover { color: #bfaed2; }"
 		},
 		{
 			"name": "Work Plate",
 			"kind": "card",
 			"refersTo": "work-plate",
-			"description": "12px hairline media/artifact frame with a visible source caption.",
+			"description": "12px hairline media/artifact frame with visible source caption.",
 			"html": "<figure class=\"work-plate\"><div class=\"media-frame\"><img src=\"/images/work/openmixer.png\" alt=\"OpenMixer app interface\" width=\"1600\" height=\"960\"></div><figcaption>OpenMixer interface — screenshot from the project repository.</figcaption></figure>",
-			"css": ".media-frame { overflow: hidden; border: 1px solid rgb(236 233 225 / 0.1); border-radius: 12px; background: #181817; } .media-frame img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }"
+			"css": ".media-frame { overflow: hidden; border: 1px solid rgb(240 235 232 / 0.1); border-radius: 12px; background: #1a171d; } .media-frame img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }"
 		},
 		{
 			"name": "Ledger Gate Artifact",
 			"kind": "panel",
 			"refersTo": "artifact",
-			"description": "Real Keystone ledger gate output on a sample ledger, in monospace inside a hairline panel.",
-			"html": "<div class=\"artifact\"><div class=\"artifact-bar\"><span class=\"artifact-name\">.keystone/ledger.md</span><span>actual gate output · sample ledger</span></div><div class=\"artifact-body\"><p class=\"artifact-cmd\">$ python3 plugins/keystone/scripts/ledger_gate.py --check .</p><ul class=\"ledger-mini\"><li><span>#1 Parser written</span><span>done</span></li></ul><p class=\"artifact-reason\">Keystone ledger gate: ...</p></div></div>",
-			"css": ".artifact { overflow: hidden; border: 1px solid rgb(236 233 225 / 0.1); border-radius: 12px; background: #181817; } .artifact-body { padding: 16px; font-family: 'Azeret Mono', monospace; font-size: 0.73rem; line-height: 1.68; }"
+			"description": "Real Keystone ledger gate output on a sample ledger in a hairline panel with lilac filename and blush document icon.",
+			"html": "<div class=\"artifact\"><div class=\"artifact-bar\"><span class=\"artifact-name\">.keystone/ledger.md</span><span class=\"artifact-meta\">actual gate output · sample ledger</span></div><div class=\"artifact-body\"><p class=\"artifact-cmd\">$ python3 plugins/keystone/scripts/ledger_gate.py --check .</p><ul class=\"ledger-mini\"><li><span>#1 Parser written</span><span>done</span></li></ul><p class=\"artifact-reason\">Keystone ledger gate: ...</p></div></div>",
+			"css": ".artifact { overflow: hidden; border: 1px solid rgb(240 235 232 / 0.1); border-radius: 12px; background: #1a171d; } .artifact-body { font-family: 'Azeret Mono', monospace; font-size: 0.73rem; line-height: 1.68; }"
 		},
 		{
-			"name": "Install Row",
-			"kind": "panel",
-			"refersTo": "install",
-			"description": "Monospace install command with quiet Copy button and live status.",
-			"html": "<div class=\"install\"><pre><code>/plugin marketplace add heyitsmass/keystone</code></pre><button class=\"copy-button\" type=\"button\">Copy</button></div>",
-			"css": ".install { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 9px 9px 14px; border: 1px solid rgb(236 233 225 / 0.1); border-radius: 10px; background: #181817; } .copy-button { min-height: 34px; border: 1px solid rgb(236 233 225 / 0.24); border-radius: 7px; background: transparent; font: 500 0.76rem 'Instrument Sans', sans-serif; }"
-		},
-		{
-			"name": "Feature List",
+			"name": "Feature Row with Icon",
 			"kind": "list",
 			"refersTo": "feature-list",
-			"description": "Two-column hairline-topped rows; no cards or icons.",
-			"html": "<ul class=\"feature-list\"><li><h3>Audio engine</h3><p>Real-time Rust workspace...</p></li></ul>",
-			"css": ".feature-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } .feature-list li { padding: 15px 0 17px; border-top: 1px solid rgb(236 233 225 / 0.1); }"
+			"description": "Two-column hairline-topped rows; each title preceded by a 30px accent icon chip rotating through matte purple, lilac and blush.",
+			"html": "<ul class=\"feature-list\"><li><div class=\"feature-head\"><span class=\"feature-icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M2.5 12h2.3l2.4-7 4 14 3-10 2 3h5.3\"/></svg></span><h3>Audio engine</h3></div><p>Real-time Rust workspace...</p></li></ul>",
+			"css": ".feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } .feature-icon { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; } .feature-list li:nth-child(3n + 1) .feature-icon { color: #9a86b3; background: rgb(154 134 179 / 0.11); } .feature-list li:nth-child(3n + 2) .feature-icon { color: #bfaed2; background: rgb(191 174 210 / 0.09); } .feature-list li:nth-child(3n + 3) .feature-icon { color: #d7abb5; background: rgb(215 171 181 / 0.09); }"
 		}
 	],
 	"narrative": {
 		"northStar": "Dark Editorial Workbench",
-		"overview": "A restrained, content-first portfolio on neutral charcoal: warm off-white Instrument Sans typography, a 12-column asymmetric editorial grid, and real product artifacts. OpenMixer is shown through an actual interface screenshot from the project repository; Keystone through the real output string of its ledger gate on a sample ledger. There are no pill-button clusters, no glow, no oversized name hero, and no AI concept renders. Orange is a single quiet accent on the Contact link.",
+		"overview": "A restrained, content-first portfolio on plum-charcoal: warm off-white text, Fraunces display serif, Instrument Sans body/UI, and a 12-column asymmetric editorial grid. Real product artifacts lead — an actual OpenMixer interface screenshot and the real Keystone ledger gate output on a sample ledger. Matte purple, lilac and blush accents add warmth through hand-drawn line icons, feature icon chips, a short heading rule, links and hovers, toned down to stay quiet. No AI concept renders, pill clusters, glow, oversized hero, or drafting sheet chrome.",
 		"keyCharacteristics": [
-			"Neutral charcoal canvas with warm off-white ink and one quiet orange Contact link.",
-			"Instrument Sans display/body; Azeret Mono only inside real code and ledger data.",
-			"12-column asymmetric grid: aside facts rail (3 cols) + main content (8 cols); compact intro split 4/7.",
-			"Real artifacts only: repository screenshot for OpenMixer, actual ledger gate reason string for Keystone.",
-			"Hairline rules and underlined text links; no pills, arrows, shadows, or glow."
+			"Plum-charcoal canvas with warm blush off-white ink and a toned matte purple/lilac/blush accent trio.",
+			"Fraunces display serif for brand/h1/h2; Instrument Sans for body/controls; Azeret Mono only for code and ledger data.",
+			"12-column asymmetric grid: intro 4/7, case aside 3 cols + main 8 cols; collapses to one column at 900px.",
+			"Real artifacts only: repository OpenMixer screenshot and Keystone ledger gate output string.",
+			"Hand-drawn 24px stroke icons: brand asterisk, four OpenMixer feature icons, four Keystone feature icons, diagonal link arrows."
 		],
 		"rules": [
 			"Use real product artifacts with honest source captions; no generated concept imagery.",
-			"Orange #ff5a1f appears only on the Contact link.",
-			"Links are plain underlined text or text links; no pill clusters or icon arrows.",
-			"Monospace appears only on install commands, command lists, and the ledger artifact.",
+			"Accent colors are the toned matte trio purple #9a86b3, lilac #bfaed2, blush #d7abb5, used only for icons, short rules, hover states, Contact, focus/selection and open statuses.",
+			"Links are plain underlined text with small drawn arrow icons; no pill clusters.",
+			"Monospace appears only on install commands, command lists and the ledger artifact.",
 			"State sourced facts and label sample inputs."
 		],
 		"dos": [
-			"Keep the editorial 3/8 asymmetry, hairline structure, generous spacing, and Instrument Sans scale.",
-			"Keep the mobile collapse clean from 360px up with no overflow.",
-			"Verify copy feedback, contrast, and reduced-motion behavior."
+			"Keep the 3/8 editorial grid, hairline structure, generous spacing, real artifacts and Fraunces + Instrument Sans pairing.",
+			"Use the same 24px viewBox, 1.6 stroke icon system for all icons.",
+			"Keep responsive layouts clean from 360px up with no overflow; verify copy feedback, contrast and reduced motion."
 		],
 		"donts": [
-			"Don't reintroduce dark glow, giant centered name hero, pill buttons, arrow icons, or 3D concept renders.",
-			"Don't use orange as fills, pills, or decorative accents outside Contact.",
-			"Don't invent metrics, screenshots, or unlabeled illustrative data."
+			"Don't reintroduce AI concept renders, dark glow, oversized centered hero, pill buttons or drafting grids.",
+			"Don't use accent colors as large fills, neon glows or gradient text.",
+			"Don't invent metrics, screenshots or unlabeled illustrative data."
 		]
 	}
 }

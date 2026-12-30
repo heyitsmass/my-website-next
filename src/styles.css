@@ -3,18 +3,22 @@
 @source not "../docs";
 @source not "../graphify-out";
 
-/* Dark Editorial Workbench: neutral charcoal, warm off-white, quiet orange only on Contact. */
+/* Dark Editorial Workbench: plum charcoal, matte purple/lilac/blush accents, Fraunces display. */
 @theme {
-	--color-bg: #121211;
-	--color-surface: #181817;
-	--color-surface-2: #1f1e1c;
-	--color-ink: #ece9e1;
-	--color-ink-soft: #aaa69d;
-	--color-ink-muted: #8d8980;
-	--color-line: rgb(236 233 225 / 0.1);
-	--color-line-strong: rgb(236 233 225 / 0.24);
-	--color-accent: #ff5a1f;
+	--color-bg: #131114;
+	--color-surface: #1a171d;
+	--color-surface-2: #231e29;
+	--color-ink: #f0ebe8;
+	--color-ink-soft: #b6acb3;
+	--color-ink-muted: #938890;
+	--color-line: rgb(240 235 232 / 0.1);
+	--color-line-strong: rgb(240 235 232 / 0.24);
+	--color-purple: #9a86b3;
+	--color-lilac: #bfaed2;
+	--color-blush: #d7abb5;
+	--color-accent: #d7abb5;
 
+	--font-display: 'Fraunces', Georgia, serif;
 	--font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'Azeret Mono', ui-monospace, monospace;
 }
@@ -25,7 +29,7 @@
 		color: var(--color-ink);
 		scroll-behavior: smooth;
 		scrollbar-width: thin;
-		scrollbar-color: #34322f var(--color-bg);
+		scrollbar-color: #3a3344 var(--color-bg);
 	}
 
 	body {
@@ -36,22 +40,29 @@
 	}
 
 	::selection {
-		background: var(--color-ink);
+		background: var(--color-lilac);
 		color: var(--color-bg);
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-ink);
+		outline: 2px solid var(--color-lilac);
 		outline-offset: 3px;
 	}
 
 	h1,
-	h2,
+	h2 {
+		font-family: var(--font-display);
+		font-weight: 500;
+		line-height: 1.04;
+		letter-spacing: -0.022em;
+		text-wrap: balance;
+	}
+
 	h3 {
 		font-family: var(--font-sans);
 		font-weight: 600;
-		line-height: 1.08;
-		letter-spacing: -0.028em;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
 		text-wrap: balance;
 	}
 
@@ -125,15 +136,28 @@
 	}
 
 	.brand {
-		font-size: 0.95rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		font-family: var(--font-display);
+		font-size: 1.08rem;
 		font-weight: 600;
-		letter-spacing: -0.015em;
+		letter-spacing: -0.01em;
 		text-decoration: none;
 		transition: opacity 0.2s;
 	}
 
 	.brand:hover {
-		opacity: 0.75;
+		opacity: 0.8;
+	}
+
+	.brand-mark {
+		flex: none;
+		color: var(--color-lilac);
+	}
+
+	.brand-dot {
+		fill: var(--color-blush);
 	}
 
 	.site-nav {
@@ -151,11 +175,11 @@
 	}
 
 	.site-nav a:hover {
-		color: var(--color-ink);
+		color: var(--color-lilac);
 	}
 
 	.site-nav .contact-link {
-		color: var(--color-accent);
+		color: var(--color-blush);
 	}
 
 	.site-nav .contact-link:hover {
@@ -183,14 +207,25 @@
 
 	.intro h1 {
 		margin: 0 0 10px;
-		font-size: clamp(2rem, 3.6vw, 2.9rem);
-		letter-spacing: -0.032em;
+		font-size: clamp(2.2rem, 4vw, 3.15rem);
 	}
 
 	.intro-role {
+		display: flex;
+		align-items: center;
+		gap: 8px;
 		margin: 0;
 		font-size: 0.86rem;
 		color: var(--color-ink-muted);
+	}
+
+	.intro-role::before {
+		content: '';
+		flex: none;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--color-lilac);
 	}
 
 	.intro-copy {
@@ -234,8 +269,23 @@
 
 	.case-aside h2 {
 		margin: 0;
-		font-size: clamp(1.8rem, 2.8vw, 2.3rem);
-		letter-spacing: -0.03em;
+		font-size: clamp(2rem, 3.2vw, 2.6rem);
+	}
+
+	.case-aside h2::after {
+		content: '';
+		display: block;
+		width: 30px;
+		height: 2px;
+		margin-top: 14px;
+		border-radius: 2px;
+		background: linear-gradient(
+			90deg,
+			var(--color-purple),
+			var(--color-lilac),
+			var(--color-blush)
+		);
+		opacity: 0.85;
 	}
 
 	.case-facts {
@@ -270,6 +320,9 @@
 	}
 
 	.text-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
 		padding-bottom: 1px;
 		border-bottom: 1px solid var(--color-line-strong);
 		color: var(--color-ink);
@@ -281,8 +334,21 @@
 			color 0.2s;
 	}
 
+	.text-link svg {
+		color: var(--color-lilac);
+		transition:
+			color 0.2s,
+			transform 0.2s;
+	}
+
 	.text-link:hover {
-		border-color: var(--color-ink);
+		color: var(--color-lilac);
+		border-color: rgb(191 174 210 / 0.55);
+	}
+
+	.text-link:hover svg {
+		color: var(--color-blush);
+		transform: translate(1px, -1px);
 	}
 
 	.case-main {
@@ -343,10 +409,52 @@
 		border-top: 1px solid var(--color-line);
 	}
 
-	.feature-list h3 {
-		margin: 0 0 5px;
+	.feature-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 7px;
+	}
+
+	.feature-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		width: 30px;
+		height: 30px;
+		border: 1px solid var(--color-line-strong);
+		border-radius: 9px;
+		background: rgb(255 255 255 / 0.025);
+	}
+
+	.feature-icon svg {
+		display: block;
+		width: 19px;
+		height: 19px;
+	}
+
+	.feature-list li:nth-child(3n + 1) .feature-icon {
+		color: var(--color-purple);
+		border-color: rgb(154 134 179 / 0.3);
+		background: rgb(154 134 179 / 0.11);
+	}
+
+	.feature-list li:nth-child(3n + 2) .feature-icon {
+		color: var(--color-lilac);
+		border-color: rgb(191 174 210 / 0.3);
+		background: rgb(191 174 210 / 0.09);
+	}
+
+	.feature-list li:nth-child(3n + 3) .feature-icon {
+		color: var(--color-blush);
+		border-color: rgb(215 171 181 / 0.3);
+		background: rgb(215 171 181 / 0.09);
+	}
+
+	.feature-head h3 {
+		margin: 0;
 		font-size: 0.89rem;
-		font-weight: 600;
 		letter-spacing: -0.008em;
 	}
 
@@ -380,7 +488,19 @@
 	}
 
 	.artifact-name {
-		color: var(--color-ink-soft);
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		color: var(--color-lilac);
+	}
+
+	.artifact-name svg {
+		flex: none;
+		color: var(--color-blush);
+	}
+
+	.artifact-meta {
+		color: var(--color-ink-muted);
 	}
 
 	.artifact-body {
@@ -443,7 +563,7 @@
 	}
 
 	.ledger-status--open {
-		color: var(--color-ink);
+		color: var(--color-lilac);
 	}
 
 	.artifact-reason {
@@ -496,7 +616,8 @@
 
 	.copy-button:hover {
 		background: var(--color-surface-2);
-		border-color: rgb(236 233 225 / 0.36);
+		border-color: rgb(191 174 210 / 0.5);
+		color: var(--color-lilac);
 	}
 
 	.commands {
@@ -539,14 +660,26 @@
 	}
 
 	.footer-links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
 		font-size: 0.8rem;
 		color: var(--color-ink-soft);
 		text-decoration: none;
 		transition: color 0.2s;
 	}
 
+	.footer-links a svg {
+		color: var(--color-lilac);
+		transition: color 0.2s;
+	}
+
 	.footer-links a:hover {
-		color: var(--color-ink);
+		color: var(--color-lilac);
+	}
+
+	.footer-links a:hover svg {
+		color: var(--color-blush);
 	}
 
 	@media (max-width: 900px) {

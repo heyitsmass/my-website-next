@@ -1,4 +1,5 @@
 import { socials } from '../data/content';
+import { ArrowUpRight } from './Icons';
 
 export function Footer() {
 	return (
@@ -10,6 +11,7 @@ export function Footer() {
 						<li key={social.label}>
 							<a href={social.href} target="_blank" rel="noopener noreferrer">
 								{social.label}
+								<ArrowUpRight size={12} />
 							</a>
 						</li>
 					))}

@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { keystoneFeatures } from '../data/content';
+import {
+	ArrowUpRight,
+	GuardsIcon,
+	LedgerIcon,
+	ScannerIcon,
+	StopIcon,
+} from './Icons';
 
 const INSTALL = '/plugin marketplace add heyitsmass/keystone';
+const featureIcons = [GuardsIcon, ScannerIcon, LedgerIcon, StopIcon];
 const GATE_REASON =
 	'Keystone ledger gate: .keystone/ledger.md still has 2 open rows: #2 Storage migration (open); #3 Docs updated (open). The user asked for the whole request; keep building. If the remaining work is large, split it into briefs and hand them to subagents, then review and update the ledger. A row may only be closed as done (with evidence), blocked (with \'needs:\' something only the user can supply, everything around it built), or out-of-scope (where the user said so).';
 
@@ -78,6 +86,7 @@ export function KeystoneSection() {
 					<div class="case-links">
 						<a class="text-link" href="https://github.com/heyitsmass/keystone">
 							Keystone on GitHub
+							<ArrowUpRight size={12} />
 						</a>
 					</div>
 				</aside>
@@ -86,8 +95,13 @@ export function KeystoneSection() {
 					<figure class="work-plate">
 						<div class="artifact" role="group" aria-label="Keystone ledger gate output">
 							<div class="artifact-bar">
-								<span class="artifact-name">.keystone/ledger.md</span>
-								<span>actual gate output · sample ledger</span>
+								<span class="artifact-name">
+									<LedgerIcon size={14} />
+									.keystone/ledger.md
+								</span>
+								<span class="artifact-meta">
+									actual gate output · sample ledger
+								</span>
 							</div>
 							<div class="artifact-body">
 								<p class="artifact-cmd">
@@ -135,12 +149,20 @@ export function KeystoneSection() {
 					</p>
 
 					<ul class="feature-list">
-						{keystoneFeatures.map((feature) => (
-							<li key={feature.name}>
-								<h3>{feature.name}</h3>
-								<p>{feature.text}</p>
-							</li>
-						))}
+						{keystoneFeatures.map((feature, index) => {
+							const Icon = featureIcons[index] ?? GuardsIcon;
+							return (
+								<li key={feature.name}>
+									<div class="feature-head">
+										<span class="feature-icon" aria-hidden="true">
+											<Icon />
+										</span>
+										<h3>{feature.name}</h3>
+									</div>
+									<p>{feature.text}</p>
+								</li>
+							);
+						})}
 					</ul>
 				</div>
 			</div>
