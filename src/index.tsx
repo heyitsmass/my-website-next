@@ -1,9 +1,6 @@
 import { hydrate, prerender as ssr } from 'preact-iso';
-import { ContactSection } from './components/ContactSection';
 import { KeystoneSection } from './components/KeystoneSection';
 import { OpenMixerSection } from './components/OpenMixerSection';
-import { ProcessSection } from './components/ProcessSection';
-import { RangeSection } from './components/RangeSection';
 import { SheetIndex } from './components/SheetIndex';
 import { TitleBlock } from './components/TitleBlock';
 import { sections } from './data/content';
@@ -29,9 +26,6 @@ export function App() {
 					<div class="sheet-inner">
 						<OpenMixerSection />
 						<KeystoneSection />
-						<RangeSection />
-						<ProcessSection />
-						<ContactSection />
 					</div>
 				</main>
 				<footer>

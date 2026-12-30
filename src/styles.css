@@ -991,7 +991,8 @@
 
 	.sheet-index ol {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
 		height: 100%;
 	}
 
@@ -1038,6 +1039,10 @@
 		display: none;
 	}
 
+	.sheet-index a.si-contact {
+		color: var(--color-revision);
+	}
+
 	@media (min-width: 640px) {
 		.sheet-index a {
 			flex-direction: row;
@@ -1054,17 +1059,13 @@
 	}
 
 	@media (max-width: 959px) {
-		.sheet-index a[href='#contact'] {
+		.sheet-index a.si-contact {
 			background: var(--color-revision);
 			color: var(--color-film);
 		}
 
-		.sheet-index a[href='#contact']:hover {
+		.sheet-index a.si-contact:hover {
 			background: #ff7442;
-		}
-
-		.sheet-index a[href='#contact'][aria-current]::before {
-			border-top-color: var(--color-film);
 		}
 	}
 

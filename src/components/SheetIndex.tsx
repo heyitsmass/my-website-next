@@ -1,4 +1,4 @@
-import { sections } from '../data/content';
+import { EMAIL, sections } from '../data/content';
 
 export function SheetIndex({ active }: { active: number }) {
 	return (
@@ -12,10 +12,15 @@ export function SheetIndex({ active }: { active: number }) {
 						>
 							<span class="si-num">0{index + 1}</span>
 							<span class="si-long">{section.label}</span>
-							<span class="si-short">{section.short}</span>
 						</a>
 					</li>
 				))}
+				<li>
+					<a class="si-contact" href={`mailto:${EMAIL}`}>
+						<span class="si-num">03</span>
+						<span class="si-long">Contact</span>
+					</a>
+				</li>
 			</ol>
 		</nav>
 	);

@@ -181,7 +181,7 @@ Near-square corners: 2px radius on buttons, callout buttons, install boxes, and 
 - **Desktop:** Fixed 300px ivory rail with registration mark, BC monogram, 3.6rem name, role/location, four-row metadata table (Open to, Work, Site, Sheet 0X/05), vertical section navigation, and bottom Contact block with social links.
 - **Active nav row:** 1px revision-orange border and revision-orange text on transparent ground; hover uses film border.
 - **Mobile:** Compact ivory masthead with name, role, location, and solid orange Contact button; navigation moves to the fixed bottom sheet-index strip. Below 960px the Contact cell of the strip is a solid orange block.
-- **Sheet Index:** Five equal cells numbered 01–05 with uppercase 11px Azeret Mono labels; active cell uses revision-orange text and a 3px top rule.
+- **Sheet Index:** Three equal cells — OpenMixer, Keystone, and a Contact mailto cell — with uppercase 11px Azeret Mono labels; the active section cell uses revision-orange text and a 3px top rule.
 
 ### Ledger / Schedule Panels
 - **Style:** Deep film ground, 1px line border, 2px radius, monospaced 12px content; rows separated by stronger `rule` lines; open rows and blocked banner use revision-orange text/border (outline only, no fill). Headers identify illustrative data.

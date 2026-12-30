@@ -25,7 +25,7 @@ Brandon is a product engineer based in Las Vegas, NV. The site is a static Vite 
 ## Capabilities and Constraints
 
 - One page, contact as the single primary action.
-- Content areas: flagship projects (OpenMixer, Keystone), open-source contributions (including OpenChamber), other personal projects, work history, and contact links.
+- Two sections on the site: OpenMixer and Keystone, presented as interactive isometric cutaways; contact via the title-block CTA and sheet-index Contact cell.
 - Real personal projects from prior work: Syntaxle (alpha, syntaxle.dev), OpenSCAD Viewer, Compress v2, File Census, Curator.
 - Work history references XGen AI, Zoovu, and VirtualGuard; several prior descriptions contain unresolved placeholder metrics ([X]%, [X]ms) that must not ship as claims.
 - OpenMixer: open-source (AGPLv3) cross-platform DJ application, pre-release alpha, Rust real-time audio engine, Tauri v2 + Svelte front end; site openmixer.dev. Its status and hardware verification limits must be stated honestly.
