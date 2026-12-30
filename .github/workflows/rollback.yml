@@ -23,9 +23,9 @@ jobs:
           auth="Authorization: Bearer ${CLOUDFLARE_API_TOKEN}"
           if [ -z "${DEPLOYMENT_ID}" ]; then
             echo "=== projects ==="
-            curl -sS -f -H "$auth" "${api}/pages/projects?per_page=20" | jq '{success, errors, result: [.result[] | {name, subdomain, domains, production_branch, latest_deployment: .latest_deployment.short_id}]}'
+            curl -sS -f -H "$auth" "${api}/pages/projects?per_page=10" | jq '{success, errors, result: [.result[] | {name, subdomain, domains, production_branch, latest_deployment: .latest_deployment.short_id}]}'
             echo "=== heyitsmass-dev deployments ==="
-            curl -sS -f -H "$auth" "${api}/pages/projects/heyitsmass-dev/deployments?per_page=20" | jq '{success, errors, result: [.result[] | {id, short_id, created_on, url, environment, branch: .deployment_trigger.metadata.branch, commit: .deployment_trigger.metadata.commit_hash, trigger: .deployment_trigger.type, aliases, status: .latest_stage.status}]}'
+            curl -sS -f -H "$auth" "${api}/pages/projects/heyitsmass-dev/deployments?per_page=10" | jq '{success, errors, result: [.result[] | {id, short_id, created_on, url, environment, branch: .deployment_trigger.metadata.branch, commit: .deployment_trigger.metadata.commit_hash, trigger: .deployment_trigger.type, aliases, status: .latest_stage.status}]}'
           else
             curl -sS -f -X POST -H "$auth" -H "Content-Type: application/json" --data '{}' "${api}/pages/projects/heyitsmass-dev/deployments/${DEPLOYMENT_ID}/rollback" -o /tmp/rollback.json
             jq '{success, errors, rolled_back_to: (.result | {id, url, created_on})}' /tmp/rollback.json
