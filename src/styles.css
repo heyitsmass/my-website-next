@@ -25,10 +25,10 @@
 }
 
 html[data-font='dyslexic'] {
-	--font-display: 'OpenDyslexic', 'Instrument Sans', ui-sans-serif, sans-serif;
-	--font-sans: 'OpenDyslexic', 'Instrument Sans', ui-sans-serif, sans-serif;
-	--font-cta: 'OpenDyslexic', 'Azeret Mono', monospace;
-	--font-mono: 'OpenDyslexic', 'Azeret Mono', monospace;
+	--font-display: 'Lexend', 'Instrument Sans', ui-sans-serif, sans-serif;
+	--font-sans: 'Lexend', 'Instrument Sans', ui-sans-serif, sans-serif;
+	--font-cta: 'Lexend', 'Azeret Mono', monospace;
+	--font-mono: 'Lexend', 'Azeret Mono', monospace;
 }
 
 @layer base {
@@ -918,7 +918,7 @@ html[data-font='dyslexic'] {
 }
 
 
-/* OpenDyslexic mode overrides component typography rules outside Tailwind layers. */
+/* Dyslexic friendly mode overrides component typography rules outside Tailwind layers. */
 html[data-font='dyslexic'] .case-lead,
 html[data-font='dyslexic'] .feature-list p,
 html[data-font='dyslexic'] .intro-copy {

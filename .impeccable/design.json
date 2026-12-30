@@ -88,7 +88,7 @@
 			{
 				"name": "Dyslexic friendly mode",
 				"value": "html[data-font='dyslexic'], localStorage key font-preference",
-				"purpose": "Header role=switch swaps all font tokens to self-hosted OpenDyslexic 400/700 with looser spacing; applied before paint by inline head script."
+				"purpose": "Header role=switch swaps all font tokens to self-hosted Lexend (Google Fonts, 400 to 700) with looser spacing; applied before paint by inline head script."
 			}
 		],
 		"motion": [
@@ -159,7 +159,7 @@
 			"name": "Dyslexic Font Toggle",
 			"kind": "switch",
 			"refersTo": "font-toggle",
-			"description": "Header role=switch with lilac thumb; swaps all type to self-hosted OpenDyslexic and persists in localStorage.",
+			"description": "Header role=switch with lilac thumb; swaps all type to self-hosted Lexend and persists in localStorage.",
 			"html": "<button class=\"font-toggle\" type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"Dyslexic friendly fonts\"><span class=\"toggle-track\"><span class=\"toggle-thumb\"></span></span><span class=\"toggle-text-full\">Dyslexic friendly</span><span class=\"toggle-text-short\">Aa</span></button>",
 			"css": ".font-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; background: transparent; border: 0; color: #b6acb3; font: 500 0.72rem 'Azeret Mono', monospace; } .toggle-track { position: relative; width: 28px; height: 16px; border-radius: 999px; border: 1px solid rgb(240 235 232 / 0.24); background: #1a171d; } .font-toggle[aria-checked='true'] .toggle-thumb { transform: translateX(12px); background: #bfaed2; }"
 		},

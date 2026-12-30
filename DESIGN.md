@@ -52,7 +52,7 @@ Icons are decorative (`aria-hidden`) beside text labels and never replace labels
 
 ## Dyslexic Friendly Mode
 - **Toggle:** header switch labelled "Dyslexic friendly" on desktop (compact switch on small screens), `role="switch"`, `aria-checked`, `aria-label="Dyslexic friendly fonts"` and a polite live status message. Preference is stored in `localStorage` under `font-preference` and applied before paint by a small inline head script to avoid a font flash.
-- **Font swap:** activating sets `html[data-font='dyslexic']`, overriding the display, sans, CTA and mono font tokens to self-hosted **OpenDyslexic** (regular 400 and bold 700, `public/fonts/opendyslexic-*.woff2`; OFL license at `public/fonts/opendyslexic-OFL.txt`). Headings become weight 700 with looser line-height, body copy gains slight letter/word spacing, and facts labels use max-content columns so nothing overlaps.
+- **Font swap:** activating sets `html[data-font='dyslexic']`, overriding the display, sans, CTA and mono font tokens to self-hosted **Lexend** variable from Google Fonts (`public/fonts/lexend-*.woff2`, weights 400 to 700). Headings become weight 700 with looser line-height, body copy gains slight letter/word spacing, and facts labels use max-content columns so nothing overlaps.
 - **Layout:** checked at 320, 360, 390, 768, 1024 and 1440px in both modes with zero horizontal overflow.
 
 ## Motion
