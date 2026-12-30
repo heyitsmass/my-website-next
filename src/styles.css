@@ -167,6 +167,7 @@
 	.sheet {
 		padding-bottom: 46px;
 		background-color: var(--color-film);
+		background-position: var(--grid-x, 0px) var(--grid-y, 0px);
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none'%3E%3Cpath d='M40.5 0V80M0 40.5H80' stroke='%23132621'/%3E%3Cpath d='M.5 0V80M0 .5H80' stroke='%231f352e'/%3E%3C/svg%3E");
 	}
 
@@ -500,6 +501,9 @@
 
 	.cutaway .layer {
 		opacity: 1;
+		transform-box: fill-box;
+		transform-origin: center;
+		will-change: transform;
 		transition:
 			opacity 0.25s,
 			stroke 0.25s;
@@ -721,6 +725,25 @@
 
 	.keystone-cutaway .tag-num {
 		fill: var(--color-revision);
+	}
+
+	.keystone-cutaway .station {
+		transition: stroke 0.2s;
+	}
+
+	.keystone-cutaway .keystone-flow {
+		stroke: var(--color-revision);
+		stroke-width: 1.5;
+		stroke-dasharray: 12 88;
+		stroke-dashoffset: 0;
+		opacity: 0.72;
+		pointer-events: none;
+	}
+
+	.keystone-cutaway .gate-open,
+	.keystone-cutaway .gate-arrow {
+		opacity: 0.55;
+		stroke-width: 1.4;
 	}
 
 	@container sheet (max-width: 799px) {
@@ -1228,5 +1251,85 @@
 	*::before,
 	*::after {
 		transition: none !important;
+	}
+
+	.cutaway .layer {
+		transform: none !important;
+		will-change: auto;
+	}
+
+	.keystone-cutaway .keystone-flow {
+		display: none;
+	}
+
+	.callout-detail > div {
+		animation: none !important;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.callout-detail > div:not([hidden]) {
+		animation: detail-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.keystone-figure.is-in-view .keystone-cutaway .station {
+		animation: station-pulse 5.2s ease-in-out infinite;
+		animation-delay: calc(var(--i, 0) * 1.3s);
+	}
+
+	.keystone-figure.is-in-view .keystone-cutaway .station[data-station='3'] .gate-open,
+	.keystone-figure.is-in-view .keystone-cutaway .station[data-station='3'] .gate-arrow {
+		animation: gate-release 5.2s ease-in-out infinite 3.9s;
+	}
+
+	.keystone-figure.is-in-view .keystone-flow {
+		animation: flow-run 5.2s linear infinite;
+	}
+}
+
+@keyframes detail-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes station-pulse {
+	0%,
+	100% {
+		stroke: var(--color-ivory);
+	}
+	7%,
+	20% {
+		stroke: var(--color-revision);
+	}
+	28%,
+	92% {
+		stroke: var(--color-ivory);
+	}
+}
+
+@keyframes gate-release {
+	0%,
+	100% {
+		opacity: 0.55;
+	}
+	12%,
+	34% {
+		opacity: 1;
+	}
+	50%,
+	90% {
+		opacity: 0.55;
+	}
+}
+
+@keyframes flow-run {
+	to {
+		stroke-dashoffset: -100;
 	}
 }

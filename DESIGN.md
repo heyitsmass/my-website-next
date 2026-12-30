@@ -148,6 +148,13 @@ The palette is a strict three-ink system: cool pine-black film, warm ivory linew
 
 A single drawing sheet. On desktop (`min-width: 960px`) a fixed 300px ivory title block occupies the right edge; the sheet scrolls behind it with `margin-right: 300px`. Main content is centered to a 1028px max width with 52px inline padding and container-query-driven hero layouts (`sheet` container): single-column on phones, two-column at container ≥600px (equal columns), and a 4:8 text-to-drawing split at ≥800px. The sheet index is a fixed 46px bottom strip: full width on mobile, ending at the title block on desktop. Sections use a 96px top gap and 48px padding above a 1px rule. Tables switch to multi-column schedules at container ≥760px. The drafting grid is 80px square, repeating across the sheet, and text blocks use solid film masks so grid lines do not run through body copy.
 
+## Motion
+
+The drafting sheet wakes up rather than sitting still. The OpenMixer cutaway layers float in depth under the pointer, separate slightly on scroll, and lift with spring easing when a callout or tag is selected; the sheet grid drifts by a few pixels with the same pointer motion. Keystone stations pulse in sequence when the drawing enters view, a revision-orange loop trace runs along the plate, and the Stop gate arm releases in sequence. Callout detail changes fade in on a short ease-out. All motion is gated behind `prefers-reduced-motion: no-preference`; reduced-motion visitors get the static sheet with no transforms or animations.
+
+### Named Rules
+**The One Waking Sheet Rule.** Motion lives on the cutaway drawings and their state changes, never as ambient entrance animation on every section.
+
 ## Elevation & Depth
 
 Flat by design. There are no `box-shadow` values, glows, blurs, or gradients. Hierarchy is carried by tonal film steps (`film`, `film-deep`, `film-lift`), 1px ivory hairlines, title-block contrast, and isometric drawing layers. Isometric plates are painted bottom-up and active callout layers move to revision orange linework while inactive layers drop to 52% opacity; tag labels stay full contrast.

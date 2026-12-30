@@ -106,9 +106,24 @@
 				"purpose": "Button and link state transitions."
 			},
 			{
+				"name": "cutaway-spring",
+				"value": "requestAnimationFrame lerp, 0.12–0.16 factor",
+				"purpose": "OpenMixer layer pointer parallax, scroll separation and active-layer lift; pauses when off-screen."
+			},
+			{
+				"name": "keystone-sequence",
+				"value": "5.2s ease-in-out, 1.3s station stagger",
+				"purpose": "Station pulse, Stop gate release and travelling loop trace when the drawing enters view."
+			},
+			{
+				"name": "detail-in",
+				"value": "0.24s cubic-bezier(0.16, 1, 0.3, 1)",
+				"purpose": "Callout detail swap fade-up."
+			},
+			{
 				"name": "reduced-motion",
 				"value": "prefers-reduced-motion: reduce",
-				"purpose": "Disables transitions and smooth scrolling; content stays visible."
+				"purpose": "Disables transforms, keyframes and smooth scrolling; content stays visible."
 			}
 		],
 		"breakpoints": [

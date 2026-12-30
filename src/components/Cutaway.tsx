@@ -4,6 +4,8 @@
  * circles become true ellipses. non-scaling-stroke keeps the hairlines 1px.
  */
 
+import { useEffect, useRef } from 'preact/hooks';
+
 const PLANE_U = 340;
 const PLANE_V = 88;
 const ORIGIN_X = 100;
@@ -160,9 +162,136 @@ export function Cutaway({
 	const [leftX, leftY] = project(0, PLANE_V, 0);
 	const [rightX, rightY] = project(PLANE_U, 0, 0);
 	const drop = (layers.length - 1) * GAP;
+	const svgRef = useRef<SVGSVGElement>(null);
+	const activeRef = useRef(active);
+	const wakeRef = useRef<() => void>(() => {});
+	activeRef.current = active;
+
+	useEffect(() => {
+		const svg = svgRef.current;
+		if (!svg) return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		const section = svg.closest('section') ?? svg;
+		const sheet = svg.closest('.sheet') as HTMLElement | null;
+		const layerEls = Array.from(svg.querySelectorAll<SVGGElement>('.layer'));
+		const depth = [0.4, 0.65, 0.9, 1.15];
+		const stack = [-1, -0.33, 0.33, 1];
+		const motion = { px: 0, py: 0, tx: 0, ty: 0, scroll: 0, tscroll: 0 };
+		const lifts = [0, 0, 0, 0];
+		let raf = 0;
+		let running = false;
+		let visible = true;
+
+		const tick = () => {
+			running = false;
+			motion.px += (motion.tx - motion.px) * 0.12;
+			motion.py += (motion.ty - motion.py) * 0.12;
+			motion.scroll += (motion.tscroll - motion.scroll) * 0.09;
+
+			let moving =
+				Math.abs(motion.tx - motion.px) > 0.002 ||
+				Math.abs(motion.ty - motion.py) > 0.002 ||
+				Math.abs(motion.tscroll - motion.scroll) > 0.002;
+
+			layerEls.forEach((layer) => {
+				const level = Number(layer.dataset.level);
+				const targetLift = layer.dataset.layer === activeRef.current ? -8 : 0;
+				lifts[level] += (targetLift - lifts[level]) * 0.16;
+				if (Math.abs(targetLift - lifts[level]) > 0.05) moving = true;
+
+				const dx = motion.px * 9 * depth[level];
+				const dy =
+					motion.py * 6 * depth[level] +
+					motion.scroll * 18 * stack[level] +
+					lifts[level];
+				const scale = layer.dataset.layer === activeRef.current ? 1.012 : 1;
+				layer.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${scale})`;
+			});
+
+			sheet?.style.setProperty('--grid-x', `${(-motion.px * 4).toFixed(2)}px`);
+			sheet?.style.setProperty('--grid-y', `${(-motion.py * 4).toFixed(2)}px`);
+
+			if (moving && visible) start();
+		};
+
+		const start = () => {
+			if (running || !visible) return;
+			running = true;
+			raf = requestAnimationFrame(tick);
+		};
+
+		const onScroll = () => {
+			const rect = section.getBoundingClientRect();
+			const vh = window.innerHeight;
+			motion.tscroll = Math.max(
+				0,
+				Math.min(1, -rect.top / Math.max(rect.height, vh * 0.75)),
+			);
+			start();
+		};
+
+		const onPointer = (event: PointerEvent) => {
+			if (event.pointerType === 'touch') return;
+			const rect = svg.getBoundingClientRect();
+			motion.tx = Math.max(
+				-1,
+				Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2),
+			);
+			motion.ty = Math.max(
+				-1,
+				Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2),
+			);
+			start();
+		};
+
+		const onLeave = () => {
+			motion.tx = 0;
+			motion.ty = 0;
+			start();
+		};
+
+		const io = new IntersectionObserver(
+			(entries) => {
+				visible = Boolean(entries[0]?.isIntersecting);
+				if (visible) {
+					onScroll();
+					start();
+				}
+			},
+			{ threshold: 0.05 },
+		);
+		io.observe(svg);
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		section.addEventListener('pointermove', onPointer);
+		section.addEventListener('pointerleave', onLeave);
+		onScroll();
+		wakeRef.current = start;
+
+		return () => {
+			cancelAnimationFrame(raf);
+			io.disconnect();
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+			section.removeEventListener('pointermove', onPointer);
+			section.removeEventListener('pointerleave', onLeave);
+			wakeRef.current = () => {};
+			layerEls.forEach((layer) => {
+				layer.style.transform = '';
+			});
+			sheet?.style.removeProperty('--grid-x');
+			sheet?.style.removeProperty('--grid-y');
+		};
+	}, []);
+
+	useEffect(() => {
+		wakeRef.current();
+	}, [active]);
 
 	return (
 		<svg
+			ref={svgRef}
 			class="cutaway"
 			viewBox="-52 0 672 560"
 			role="group"
@@ -182,7 +311,13 @@ export function Cutaway({
 					const [aX, aY] = project(0, PLANE_V, level);
 					const [bX, bY] = project(PLANE_U, PLANE_V, level);
 					return (
-						<g key={id} class="layer" data-active={id === active}>
+						<g
+							key={id}
+							class="layer"
+							data-active={id === active}
+							data-layer={id}
+							data-level={level}
+						>
 							<path
 								d={`M${aX} ${aY}v6L${bX} ${bY + 6}L${tipX} ${tipY + 6}v-6M${bX} ${bY}v6`}
 							/>

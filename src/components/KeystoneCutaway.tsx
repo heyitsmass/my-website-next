@@ -74,9 +74,12 @@ function StationSymbol({ index, u }: { index: number; u: number }) {
 			<path d={`M${x + 8} 36h44M${x + 8} 78h44`} />
 			<path d={`M${x + 14} 56h32`} />
 			<rect x={x + 40} y="48" width="8" height="16" fill="var(--color-revision)" stroke="none" />
-			<path class="dashed" d={`M${x + 14} 56L${x + 44} 36`} />
+			<path
+				class="dashed gate-open"
+				d={`M${x + 14} 56L${x + 44} 36`}
+			/>
 			<circle cx={x + 14} cy="56" r="3" />
-			<path d={`M${x + 44} 32l6-4-2 7`} />
+			<path class="gate-arrow" d={`M${x + 44} 32l6-4-2 7`} />
 		</>
 	);
 }
@@ -86,6 +89,12 @@ export function KeystoneCutaway() {
 	const [x1, y1] = project(U, 0);
 	const [x2, y2] = project(U, V);
 	const [x3, y3] = project(0, V);
+	const flowPath = stations
+		.map((station, index) => {
+			const [fx, fy] = project(station.u + 37, 124);
+			return `${index === 0 ? 'M' : 'L'}${fx} ${fy}`;
+		})
+		.join(' ');
 
 	return (
 		<svg
@@ -102,7 +111,12 @@ export function KeystoneCutaway() {
 					opacity="0.25"
 				/>
 				{stations.map((station, index) => (
-					<g key={station.id}>
+					<g
+						key={station.id}
+						class="station"
+						data-station={index}
+						style={`--i:${index}`}
+					>
 						<rect
 							x={station.u}
 							y="22"
@@ -121,8 +135,9 @@ export function KeystoneCutaway() {
 				))}
 			</g>
 
-			{/* Plate outline and registration mark. */}
+			{/* Plate outline, registration mark, and travelling loop trace. */}
 			<path d={`M${x0} ${y0}L${x1} ${y1}L${x2} ${y2}L${x3} ${y3}Z`} />
+			<path class="keystone-flow" d={flowPath} pathLength="100" />
 			<path
 				class="leader"
 				d={`M${x0} ${y0}v-10M${x1} ${y1}v-10M${x2} ${y2}v10M${x3} ${y3}v10`}

@@ -55,6 +55,25 @@ function InstallCommand() {
 }
 
 export function KeystoneSection() {
+	const figureRef = useRef<HTMLElement>(null);
+
+	useEffect(() => {
+		const figure = figureRef.current;
+		if (!figure) return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries[0]?.isIntersecting) {
+					figure.classList.add('is-in-view');
+					io.disconnect();
+				}
+			},
+			{ threshold: 0.3 },
+		);
+		io.observe(figure);
+		return () => io.disconnect();
+	}, []);
+
 	return (
 		<section id="keystone" class="section ruled" aria-labelledby="keystone-title">
 			<h2 id="keystone-title">Keystone</h2>
@@ -85,7 +104,7 @@ export function KeystoneSection() {
 					</p>
 				</div>
 
-				<figure class="mock keystone-figure">
+				<figure ref={figureRef} class="mock keystone-figure">
 					<KeystoneCutaway />
 					<div class="schedule-box">
 						<p class="box-head">.keystone/ledger.md — illustrative detail</p>
